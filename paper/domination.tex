@@ -1,0 +1,139 @@
+\section{Every stationary state lies below a canonical one}\label{sec:domination}
+
+This section proves Theorem~\ref{thm:transfer}. The tile set $Z$ is arbitrary.
+
+\subsection{The stationary trajectory}
+
+Let $\rho$ be a stationary law. For each integer $s$, take a configuration $X_s$ with law $\rho$, independent of the innovations at times after $s$, and define $X_\tau$ for $\tau>s$ by \eqref{eq:update}. By stationarity $X_{s+1}$ has law $\rho$ and is independent of the innovations after $s+1$, so these laws are consistent in $s$, and Kolmogorov's theorem gives a process $(X_\tau,\eta_\tau,\zeta_\tau)_{\tau\in\Z}$, the \emph{stationary trajectory} of $\rho$, with the properties: the innovations are independent as before; \eqref{eq:update} holds at all times; every $X_\tau$ has law $\rho$; and for every $s$
+\begin{equation}\label{eq:fresh}
+ \text{the innovations after time }s\text{ are independent of }\cF_s:=\sigma\bigl(X_\tau,\eta_\tau,\zeta_\tau:\tau\le s\bigr).
+\end{equation}
+The joint law is invariant under shifts of time, and under translations of space if $\rho$ is invariant. The mark field $\mk$ is built from the flags of this process, and $\mk$ at time $s$ is $\cF_s$-measurable.
+
+\subsection{Extraction}
+
+\begin{definition}\label{def:extract}
+In the stationary trajectory, for $u\in\Z^\ell$ and $\tau\in\Z$ let $y_\tau(u)=t$ if some clean vertex $(u,P,\tau)$ carries the tile $t\ne0$, and $y_\tau(u)=0$ if there is none; let $z_\tau(u)=s$ if some clean vertex $(u,P,\tau)$ carries the token $s\ne0$, and $z_\tau(u)=0$ if there is none.
+\end{definition}
+
+By Lemma~\ref{lem:coherence} this is well defined. The definition is a countable disjunction, so $(y_\tau,z_\tau)$ is measurable; it is $\cF_\tau$-measurable.
+
+\begin{theorem}[Extraction]\label{thm:extraction}
+Let $\rho$ be an invariant stationary law. Almost surely $(y_\tau,z_\tau)$ does not depend on $\tau$; call it $(y,z)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(y,z)\in\Fix$, and its law $\nu_\rho$ belongs to $\MTI(\Fix)$;
+\item $(y,z)$ is independent of the whole innovation field;
+\item at every clean vertex $(u,P,\tau)$ the tile of $X_\tau(u,P)$ is $0$ or $y(u)$ and its token is $0$ or $z(u)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $y_\tau(u)=t\ne0$, with clean witness $(u,P,\tau)$. The witness is unflagged, so at least four providers return $t$, and by Lemma~\ref{lem:budget} one of them, say provider $a'$, has only clean parents. The tile check at $(u,P+c_{a'})$ passed at time $\tau-1$: the clean vertex $(u,P+c_{a'},\tau-1)$ carries $t$, and its logical neighbours, also clean, carry nonblank tiles matching $t$. Hence, for every logical direction $\be_a$, $1\le a\le\ell$,
+\begin{equation}\label{eq:tile-back}
+ y_{\tau-1}(u)=t,\qquad y_{\tau-1}(u\pm\be_a)\ne0\ \text{and matches }t .
+\end{equation}
+Likewise let $z_\tau(u)=s\ne0$ with clean witness $(u,P,\tau)$; a provider $a'$ with only clean parents returns $s$, so its token check passed: at time $\tau-1$ the clean vertex $(u,P+c_{a'})$ carries the token $s$ and a permitted tile, and its two line neighbours, also clean, carry the token $s$. Hence
+\begin{equation}\label{eq:token-back}
+ z_{\tau-1}(u)=s,\qquad z_{\tau-1}(u\pm\be_2)=s,\qquad y_{\tau-1}(u)\ne0,\quad\perm(y_{\tau-1}(u))=1 .
+\end{equation}
+In particular $\{y_\tau(u)=t\}\subset\{y_{\tau-1}(u)=t\}$ for every $t\ne0$. The process is stationary in time, so the two events have the same probability and differ by a null set. Summing over $t$, $y_\tau(u)=y_{\tau-1}(u)$ almost surely; the same holds for $z$. There are countably many sites and times, so almost surely the fields do not depend on $\tau$, and then \eqref{eq:tile-back} and \eqref{eq:token-back} are conditions (i) and (ii) of Definition~\ref{def:fix} for $(y,z)$. The law of $(y,z)$ is invariant because the construction commutes with logical translations and $\rho$ is invariant. This proves (a), and (c) is the definition.
+
+(b) For every $s$, the field $(y,z)$ equals $(y_s,z_s)$ almost surely and is therefore measurable with respect to the completion of $\cF_s$; by \eqref{eq:fresh} it is independent of the innovations after time $s$. Any finite set of innovation variables lies after some time $s$, so $(y,z)$ is independent of every finite set of innovations, hence of all of them.
+\end{proof}
+
+The extracted field is the noise-free field that the state displays on its clean vertices. The theorem does not say that the state looks like the clone of $(y,z)$: a stationary law may have regions, of any shape, where the letters are blank although $y$ is not. Statement (c) only says that what is present and clean agrees with $(y,z)$. Monotonicity turns this one-sided information into a comparison.
+
+\subsection{Domination}
+
+Figure~\ref{fig:comparison} shows the comparison that the next theorem makes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,x=0.42cm,y=0.42cm]
+% three configurations at time -T
+\def\drawrow#1#2#3{% x-offset, y-offset, list of colours
+  \foreach \c [count=\i from 0] in #3 {\fill[\c] (#1+\i,#2) rectangle (#1+\i+1,#2+1);}
+  \draw[gray!60,very thin] (#1,#2) grid[xstep=0.42cm,ystep=0.42cm] (#1+9,#2+1);
+  \draw (#1,#2) rectangle (#1+9,#2+1);}
+% bottom rows (time -T)
+\drawrow{0}{0}{{blue!30,blue!30,white,white,white,blue!30,red!55,blue!30,blue!30}}
+\drawrow{12}{0}{{blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,red!55,blue!30,blue!30}}
+\drawrow{24}{0}{{blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,blue!30}}
+\node[anchor=north] at (4.5,-0.3) {$X_{-T}$: the stationary state};
+\node[anchor=north] at (16.5,-0.3) {$x''$: blanks filled from $R$};
+\node[anchor=north] at (28.5,-0.3) {$R$: clone of the extracted field};
+\node at (10.5,0.5) {$\le$};
+\node at (22.5,0.5) {$\approx$};
+\node[anchor=north,align=center,gray!30!black] at (22.5,-1.9) {equal off marked vertices};
+\draw[gray,->] (22.5,-1.9)--(22.5,-0.1);
+% top rows (time 0)
+\drawrow{0}{7}{{blue!30,white,white,blue!30,blue!30,blue!30,blue!30,white,blue!30}}
+\drawrow{12}{7}{{blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,red!55,blue!30}}
+\drawrow{24}{7}{{blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,blue!30,red!55,blue!30}}
+\node[anchor=south] at (4.5,8.2) {$X_{0}$};
+\node[anchor=south] at (16.5,8.2) {$X''_{0}$};
+\node[anchor=south] at (28.5,8.2) {$X^{R,-T}_{0}$};
+\node at (10.5,7.5) {$\le$};
+\node at (22.5,7.5) {$\approx$};
+\node[anchor=south,align=center,gray!30!black] at (22.5,9.3) {equal at $v$ unless a marked\\path of length $T$ ends at $v$};
+\draw[gray,->] (22.5,9.3)--(22.5,8.1);
+\node[anchor=south,align=center,gray!30!black] at (10.5,9.3) {monotone rule,\\same noise};
+\draw[gray,->] (10.5,9.3)--(10.5,8.1);
+% time arrows
+\foreach \x in {4.5,16.5,28.5}{\draw[->,thick] (\x,1.4)--(\x,6.6);}
+\node[anchor=west] at (4.7,4) {same innovations};
+\draw[->] (-1.6,0.2)--(-1.6,8) node[above]{time};
+\node[anchor=east] at (-1.8,0.5) {$-T$};
+\node[anchor=east] at (-1.8,7.5) {$0$};
+\end{tikzpicture}
+\caption{The monotone comparison. White cells are blank, blue cells agree with the extracted field, red cells are wrong letters, which can only sit at marked vertices. Filling the blanks of the stationary state from its own extracted field gives a larger configuration $x''$ that differs from the clone $R$ only at marked vertices. Running all three with the same noise keeps the order on the left and, on the right, erases the difference except along marked paths, whose probability decays exponentially in $T$.}
+\label{fig:comparison}
+\end{figure}
+
+\begin{theorem}[Domination]\label{thm:domination}
+Let $\rho$ be an invariant stationary law, $X$ its stationary trajectory, $(y,z)$ its extracted field and $R$ the clone of $(y,z)$. Let $X^R$ and $X^{\blank}$ be the canonical trajectories of $R$ and of the blank configuration, built from the innovations of $X$. Then almost surely
+\[
+ X^{\blank}_0\ \le\ X_0\ \le\ X^R_0 .
+\]
+The law of $X^R_0$ is the canonical lift $\rho_{\nu_\rho}$. Hence, for every local observable $g$ that is nondecreasing in the configuration, $\rho_{\delta_\blank}(g)\le\rho(g)\le\rho_{\nu_\rho}(g)$.
+\end{theorem}
+
+\begin{proof}
+Fix $T\ge1$ and a site $v$. Define a configuration $x''$ at time $-T$ by filling the blanks of $X_{-T}$ from $R$: in each component separately, the letter of $x''$ at a site is that of $X_{-T}$ if it is nonblank and that of $R$ otherwise. Every such pair of components is a letter of $\cA$, so $x''$ is a configuration, and
+\begin{equation}\label{eq:two-properties}
+ X_{-T}\le x'',\qquad\text{and}\qquad x''(w)\ne R(w)\ \Longrightarrow\ (w,-T)\in\mk .
+\end{equation}
+The first holds by construction. For the second, if $x''$ and $R$ differ at $w=(u,P)$ in a component, then in that component $X_{-T}(w)$ is nonblank and differs from $y(u)$, respectively $z(u)$; by Theorem~\ref{thm:extraction}(c) the vertex is not clean.
+
+Let $X''$ be the trajectory started from $x''$ at time $-T$, with the same innovations. By the first part of \eqref{eq:two-properties} and Lemma~\ref{lem:monotone}, $X_0\le X''_0$. By the second part and Lemma~\ref{lem:cover}, $X''$ differs from $R$ only at marked vertices on $[-T,0]$, and so does $X^{R,-T}$. If $X''_0(v)\ne X^{R,-T}_0(v)$, Lemma~\ref{lem:discrepancy} gives a backward path of $T$ edges from $(v,0)$ whose vertices are discrepancies, hence marked, so $B_T(v,0)$ occurs. By \eqref{eq:stabilize}, outside $B_T(v,0)$ also $X^{R,-T}_0(v)=X^R_0(v)$. Therefore, outside $B_T(v,0)$,
+\[
+ X_0(v)\le X''_0(v)=X^{R,-T}_0(v)=X^R_0(v).
+\]
+These statements are deterministic given the realization; $R$ is a random element of the set of clones, Lemmas~\ref{lem:cover} and~\ref{lem:discrepancy} hold for every clone, and Proposition~\ref{prop:canonical} holds for all clones at once because its exceptional events $B_T$ are functions of the flags alone. The events $B_T(v,0)$ decrease to a null event, so $X_0(v)\le X^R_0(v)$ almost surely, for every $v$.
+
+For the lower bound, the blank configuration is the least one, so the trajectory started from it at time $-T$ stays below $X$ by Lemma~\ref{lem:monotone}; outside $B_T(v,0)$ its letter at $(v,0)$ is $X^{\blank}_0(v)$ by \eqref{eq:stabilize}. Hence $X^{\blank}_0(v)\le X_0(v)$ almost surely.
+
+Finally $X^R_0$ is a function of $R$ and of the innovations, the field $(y,z)$ has law $\nu_\rho$, and it is independent of all innovations by Theorem~\ref{thm:extraction}(b); so $X^R_0$ has the law $\rho_{\nu_\rho}$ of Lemma~\ref{lem:lift}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:transfer}}
+
+Clause (a) is Theorem~\ref{thm:extraction}, and (b) is Theorem~\ref{thm:domination}. For (c), the indicator $g_+$ that the token at the origin is $+$ is nondecreasing: if $x\le x'$ and the token of $x$ at the origin is $+$, so is that of $x'$. By Theorem~\ref{thm:domination} and Lemma~\ref{lem:lift}, every invariant stationary law satisfies
+\[
+ \phi(\blank)=\rho_{\delta_\blank}(g_+)\ \le\ \rho(g_+)\ \le\ \rho_{\nu_\rho}(g_+)=\int\phi\dd\nu_\rho\ \le\ \max_{\nu\in\MTI(\Fix)}\int\phi\dd\nu .
+\]
+The maximum exists because $\MTI(\Fix)$ is compact and $\phi$ is continuous (Lemma~\ref{lem:phi}); it is attained by the canonical lift of a maximizing $\nu$, and the lower bound by the canonical lift of the blank field, which are invariant stationary laws by Lemma~\ref{lem:lift}. The approximants $f_T$ and their error are in Lemma~\ref{lem:phi}, and $\kappa\le\frac1{100}$ is rational by Proposition~\ref{prop:noise}. \qed
+
+\begin{corollary}[Nondecreasing local observables]\label{cor:monotone}
+In the setting of Theorem~\ref{thm:transfer}, let $g$ be a function of the configuration on a finite set $F$ of sites, nondecreasing in the product order, and for $(\theta,z)\in\Fix$ with clone $R$ let $\phi_g(\theta,z)=\E\,g(X^R_0)$ be its mean in the canonical trajectory. Then $\phi_g$ is continuous on $\Fix$, and the largest value of $\rho(g)$ over translation-invariant stationary laws $\rho$ is
+\[
+ \max_{\nu\in\MTI(\Fix)}\int\phi_g\dd\nu ,
+\]
+attained by a canonical lift.
+\end{corollary}
+\begin{proof}
+For $T\ge1$ let $\phi_{g,T}(\theta,z)=\E\,g(X^{R,-T}_0)$. It depends on $(\theta,z)$ only through a finite window, because the letters of $X^{R,-T}_0$ on $F$ are functions of the starting configuration and the innovations in finitely many backward cones. By \eqref{eq:stabilize}, outside the union of the events $B_T(v,0)$, $v\in F$, the two trajectories agree on $F$ at time $0$; so $|\phi_g-\phi_{g,T}|\le\operatorname{osc}(g)\,|F|\,\delta_T$, with $\operatorname{osc}(g)=\max g-\min g$. Hence $\phi_g$ is a uniform limit of locally constant functions and is continuous. Let $\rho$ be a translation-invariant stationary law. By Theorem~\ref{thm:domination}, $X_0\le X^R_0$ almost surely, with $R$ the clone of the extracted field, and $X^R_0$ has the law of the canonical lift of $\nu_\rho$; since $g$ is nondecreasing, $\rho(g)\le\int\phi_g\dd\nu_\rho\le\max_\nu\int\phi_g\dd\nu$. The maximum exists by compactness of $\MTI(\Fix)$ and continuity of $\phi_g$, and for a maximizing $\nu$ the canonical lift $\rho_\nu$ is a translation-invariant stationary law with $\rho_\nu(g)=\int\phi_g\dd\nu$, as in Lemma~\ref{lem:lift}.
+\end{proof}
+
+\begin{remark}[Increasing observables only]\label{rem:increasing}
+The comparison bounds a nondecreasing observable from above by its mean in the canonical lift of the extracted field, and from below only by its mean in the lift of the blank field. For the odd sign $g_+-g_-$, a difference of two nondecreasing indicators, this gives two-sided bounds and no exact formula: maximizing it needs a lower bound on $\rho(g_-)$, and a stationary law with blank regions may carry fewer noise-born tokens $-$ than its canonical lift. This is why Theorem~\ref{thm:one} is stated for the indicator $g_+$; see Proposition~\ref{prop:signed}.
+\end{remark}

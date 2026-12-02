@@ -1,0 +1,142 @@
+\section{One model: the halting problem in one number}\label{sec:single}
+
+Fix $\ell=4$ and a rational $0<\eps\le10^{-30}$. The refusal predicate of this section is
+\[
+ h(j,n)=1\iff j\ge1\ \text{and program }j\text{ halts in exactly }n\text{ steps},
+\]
+a total computable function. Let $(B,Z,\pi)$ be its tile set (Section~\ref{sec:tileset}). Channel $0$ is always open, and for $j\ge1$ channel $j$ is open exactly when $j\in\cN$, that is, when program $j$ never halts. Everything in this section concerns the one channel automaton built from this one tile set; the index $j$ below labels questions about it, not models.
+
+\begin{theorem}[One automaton]\label{thm:one-full}
+Let $S$ and $S_0$ be the largest and the smallest value of $\rho(g_+)$ over invariant stationary laws $\rho$ of the channel automaton.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Both are attained by canonical lifts, $S_0=\phi(\blank)$ is computable, and $S_0\le p<\frac12(1-p)\le S$.
+\item $S$ is right-c.e., and the halting problem is computable from $S$ and conversely.
+\item There is a measure $\nu_Z\in\MTI(Z)$ such that $S=b+\sum_{j\in\cN\cup\{0\}}c_j$ with
+\[
+ b=\int m_0\dd\nu_Z\in[0,p],\qquad c_j=\int_{\{\lev=j\}}(m_+-m_0)\dd\nu_Z\in\bigl[(1-p)2^{-(j+1)},\,2^{-(j+1)}\bigr],
+\]
+where $m_0,m_+$ are the functions of Lemma~\ref{lem:oneline}.
+\item For $\nu_Z\in\MTI(Z)$ and $A\subset\cN$ let $\rho_A$ be the canonical lift of the field that has tiles $\theta$ with law $\nu_Z$ and the sign $+$ exactly on the lines of the channels $j\in A$. Then the extracted field of $\rho_A$ is that field, $A\mapsto\rho_A$ is injective, and $(1-p)\Delta_A\le\rho_A(g_+)\le\Delta_A+p$ with $\Delta_A=\sum_{j\in A}2^{-(j+1)}$.
+\item If program $j$ halts, then in every invariant stationary law the extracted field has no sign on channel $j$, and almost surely every vertex over a line of channel $j$ that carries a nonzero token is marked.
+\end{enumerate}
+\end{theorem}
+
+The proof occupies the rest of the section. By Theorem~\ref{thm:transfer}(c), $S=\max\{\int\phi\dd\nu:\nu\in\MTI(\Fix)\}$ and $S_0=\phi(\blank)$, attained by canonical lifts; $\phi(\blank)$ is computable by Lemma~\ref{lem:phi}, and $\phi(\blank)\le p$ because the canonical trajectory of the blank field is blank at clean vertices.
+
+\subsection{The value}
+
+For $\theta\in Z$ let $z^+(\theta)$ be the token field that is $+$ on every line all of whose tiles are permitted and $0$ elsewhere. Then $(\theta,z^+(\theta))\in\Fix$, the map $\theta\mapsto(\theta,z^+(\theta))$ is Borel and commutes with translations, and we put $\phi^+(\theta)=\phi(\theta,z^+(\theta))$.
+
+\begin{lemma}[Saturation]\label{lem:value}
+$S=\max\{\int\phi^+\dd\nu_Z:\nu_Z\in\MTI(Z)\}$, the maximum is attained, and $S\ge\frac12(1-p)>\phi(\blank)$. For a maximizing $\nu_Z$, statement \textup{(c)} of Theorem~\ref{thm:one-full} holds.
+\end{lemma}
+\begin{proof}
+Let $\nu\in\MTI(\Fix)$. The set of fields with blank tiles is the single point $\blank$, so $\nu=a\,\delta_\blank+(1-a)\nu_1$ with $\nu_1\in\MTI(\Fix)$ carried by fields with $\theta\in Z$; let $\nu_Z$ be the law of $\theta$ under $\nu_1$. For such a field, $\phi(\theta,z)=m_{z(0)}(\theta)$ by Lemma~\ref{lem:oneline}. If the line through the origin is fully permitted, then $m_{z(0)}\le m_+$, because $m_-=m_0\le p\le1-p\le m_+$; otherwise $z(0)=0=z^+(\theta)(0)$. In both cases $\phi(\theta,z)\le\phi^+(\theta)$, so
+\begin{equation}\label{eq:saturate}
+ \int\phi\dd\nu\le a\,\phi(\blank)+(1-a)\int\phi^+\dd\nu_Z .
+\end{equation}
+The image of any $\nu_Z\in\MTI(Z)$ under $\theta\mapsto(\theta,z^+(\theta))$ lies in $\MTI(\Fix)$, so $\int\phi^+\dd\nu_Z\le S$. The set $\MTI(Z)$ is nonempty, since $W_h$ and hence $Z$ are nonempty. For every $\nu_Z$, by Lemma~\ref{lem:lines} the column through the origin has level $0$ with probability $\frac12$, and then its line is almost surely fully permitted, channel $0$ being open; on this event $\phi^+=m_+\ge1-p$. Hence $S\ge\frac12(1-p)>p\ge\phi(\blank)$.
+
+Let $\nu$ attain $S$. If $a>0$ in its decomposition, \eqref{eq:saturate} would give $S\le a\phi(\blank)+(1-a)S<S$. So $a=0$ and \eqref{eq:saturate} gives $S\le\int\phi^+\dd\nu_Z\le S$: the maximum over $\MTI(Z)$ is attained at $\nu_Z$. For this measure, almost surely the level $\lev(\theta)$ is finite and $\alpha'(\theta)$ is not an integer, so by Lemma~\ref{lem:lines} the line through the origin is fully permitted exactly when $\lev(\theta)\in\cN\cup\{0\}$. Therefore
+\[
+ S=\int m_0\dd\nu_Z+\sum_{j\in\cN\cup\{0\}}\int_{\{\lev=j\}}(m_+-m_0)\dd\nu_Z ,
+\]
+and the bounds on $b$ and $c_j$ follow from Lemma~\ref{lem:oneline} and $\nu_Z(\lev=j)=2^{-(j+1)}$.
+\end{proof}
+
+The coefficients $b$ and $c_j$ are integrals over one maximizing invariant law $\nu_Z$ on tilings; we do not compute them, and the proof of noncomputability does not use them.
+
+\subsection{Keeping one channel empty}
+
+For $j\ge1$ let $\Fix_j$ be the set of fields in $\Fix$ that have no nonzero token on a line of channel $j$, and
+\[
+ A_j=\max\Bigl\{\int\phi\dd\nu:\nu\in\MTI(\Fix_j)\Bigr\}\le S .
+\]
+The number $A_j$ is the largest order that the same model can show when channel $j$ is kept empty. It is a device of the proof: the model is not changed.
+
+\begin{lemma}[A finite constraint]\label{lem:fixj}
+$\Fix_j$ is the subshift of finite type obtained from $\Fix$ by forbidding a finite list $V_j$ of patterns that is computable from $j$. It contains the blank field.
+\end{lemma}
+\begin{proof}
+Let $V_j$ be the set of patterns over $\cA$ on the segment $\{0,\be_1,\ldots,(2^{j+2}-1)\be_1\}$ with nonblank tiles such that the token at $0$ is nonzero and there is $\beta\in\Z/2^{j+2}$ with $\beta\equiv2^j\pmod{2^{j+1}}$ for which the letter $x$ of the $\pi$-image of the tile at $a\,\be_1$ is congruent to $v_2(a+\beta)$ modulo $2$ whenever $a+\beta\not\equiv0\pmod{2^{j+2}}$. Let $(\theta,z)\in\Fix$ have a nonzero token at $u=(i,k,\cdot)$. Then $\theta\in Z$, with first phase $\alpha$. The residue $\beta_\circ=(i+\alpha)\bmod2^{j+2}$ is compatible, in the sense just described, with the pattern on $u+\{0,\ldots,(2^{j+2}-1)\be_1\}$, and by Lemma~\ref{lem:rigidity} with $r=j+1$ every compatible residue agrees with $\beta_\circ$ modulo $2^{j+1}$. So the pattern belongs to $V_j$ exactly when $i+\alpha\equiv2^j\pmod{2^{j+1}}$, that is, when the column of $u$ has level $j$.
+
+The case of a column of infinite level needs a word, because rule (R1) says nothing there. Suppose $i+\alpha=0$. Then $\beta_\circ=0$. The rule (R1) still holds at every other position $i+a$, $a\ne0$, of the segment, and compatibility of a residue is only tested at positions $a$ with $a+\beta\not\equiv0$; so $\beta_\circ=0$ is compatible, Lemma~\ref{lem:rigidity} applies as before, and every compatible residue is $\equiv0\pmod{2^{j+1}}$. None is $\equiv2^j$, so the pattern is not in $V_j$, in agreement with the fact that the level of the column, being infinite, is not $j$.
+\end{proof}
+
+\begin{lemma}[Approximation from above]\label{lem:rce}
+There is an algorithm that, given a finite list $V$ of patterns over $\cA$ such that the subshift $Y\subset\Fix$ obtained by forbidding $V$ is nonempty, and given $m\ge1$, outputs a rational $U_m(V)$, such that $U_m(V)$ is nonincreasing in $m$ and
+\[
+ \lim_{m\to\infty}U_m(V)=\max\Bigl\{\int\phi\dd\nu:\nu\in\MTI(Y)\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $Q_m=\{-m,\ldots,m\}^\ell$, and let $\mathrm{Pat}_m$ be the set of patterns on $Q_m$ over $\cA$ that violate no rule of $\Fix$ and contain no translate of a pattern of $V$ inside $Q_m$. Let $D_m$ be the polytope of probability vectors $\varpi$ on $\mathrm{Pat}_m$ that are \emph{locally invariant}: for every unit vector $\be_a$, the marginal of $\varpi$ on $Q_m\cap(Q_m-\be_a)$, translated by $\be_a$, equals its marginal on $Q_m\cap(Q_m+\be_a)$. For $n\le m$ the function $f_n$ of Lemma~\ref{lem:phi} is defined on $\mathrm{Pat}_m$ through the restriction to $Q_n$. Put
+\[
+ U_m(V)=\min_{1\le n\le m}\Bigl[\max_{\varpi\in D_m}\sum_{w}\varpi(w)f_n(w)+\delta_n\Bigr].
+\]
+This is a finite family of linear programs with rational data, so $U_m(V)$ is a computable rational. Restriction maps $D_{m+1}$ into $D_m$, so each maximum is nonincreasing in $m$, and so is $U_m(V)$.
+
+Write $A(Y)$ for the maximum on the right. If $\nu\in\MTI(Y)$, its restriction to $Q_m$ is in $D_m$ and $\int\phi\dd\nu\le\int f_n\dd\nu+\delta_n$; hence $U_m(V)\ge A(Y)$. Conversely fix $n$, let $\varpi_m$ maximize $\sum\varpi(w)f_n(w)$ over $D_m$ for $m\ge n$, extend $\varpi_m$ in any way to a probability measure $\nu_m$ on $\cA^{\Z^\ell}$, and let $\nu$ be a weak limit point. For a cylinder set $C$ and a unit vector $\be_a$, once $Q_m$ contains the supports of $C$ and of its translate, local invariance gives $\nu_m(C)=\nu_m(C+\be_a)$; so $\nu$ is invariant. Each forbidden pattern at each position has $\nu_m$-probability zero once it fits in $Q_m$; so $\nu\in\MTI(Y)$. Therefore
+\[
+ \lim_m\max_{\varpi\in D_m}\sum_w\varpi(w)f_n(w)=\int f_n\dd\nu\le A(Y)+\delta_n ,
+\]
+and $\lim_mU_m(V)\le A(Y)+2\delta_n$ for every $n$.
+\end{proof}
+
+Applied to the empty list, the lemma shows that $S$ is right-c.e.; applied to $V_j$, that $A_j$ is right-c.e.\ uniformly in $j$: there is a computable double sequence of rationals $U_{j,m}$, nonincreasing in $m$, with $\lim_mU_{j,m}=A_j$.
+
+\subsection{Halting closes a channel, non-halting opens it}
+
+\begin{lemma}[The dichotomy]\label{lem:dichotomy}
+Let $j\ge1$. If program $j$ halts, then $\Fix_j=\Fix$ and $A_j=S$. If program $j$ never halts, then $S-A_j\ge(1-p)\,2^{-(j+1)}$.
+\end{lemma}
+\begin{proof}
+If program $j$ halts in exactly $n$ steps then $h(j,n)=1$, and by Lemma~\ref{lem:lines}(a) no point of $\Fix$ has a nonzero token on a line in a column of level $j$. So $\Fix_j=\Fix$.
+
+Let $j\in\cN$, and let $\nu\in\MTI(\Fix_j)$ attain $A_j$, with decomposition $\nu=a\,\delta_\blank+(1-a)\nu_1$ as in the proof of Lemma~\ref{lem:value}. We claim $a=0$. For any $\nu_Z\in\MTI(Z)$ the field with tiles $\theta\sim\nu_Z$ and the sign $+$ on the lines of channel $0$ only is in $\Fix_j$, since $j\ge1$, and its integral of $\phi$ is at least $\frac12(1-p)$ as in the proof of Lemma~\ref{lem:value}; so $A_j\ge\frac12(1-p)>\phi(\blank)$. Since $\nu_1\in\MTI(\Fix_j)$ we have $\int\phi\dd\nu_1\le A_j$, and $A_j=a\,\phi(\blank)+(1-a)\int\phi\dd\nu_1$ forces $a=0$. For $\nu_1$-almost every $(\theta,z)$ the phase $\alpha'(\theta)$ is not an integer; define $z'$ from $z$ by putting the sign $+$ on every line of channel $j$. Channel $j$ is open, so $(\theta,z')\in\Fix$ by Lemma~\ref{lem:lines}(b). The map $(\theta,z)\mapsto(\theta,z')$ is Borel and commutes with translations, so the image $\nu_1'$ of $\nu_1=\nu$ is in $\MTI(\Fix)$. The two fields have the same tiles, and at the origin they differ exactly when $\lev(\theta)=j$, where $z(0)=0$ and $z'(0)=+$. By Lemma~\ref{lem:oneline},
+\[
+ \phi(\theta,z')-\phi(\theta,z)=\begin{cases}m_+(\theta)-m_0(\theta)\ \ge\ 1-p,&\lev(\theta)=j,\\ 0,&\text{otherwise,}\end{cases}
+\]
+where $m_+(\theta)$ is defined on the first event because the line through the origin is then fully permitted. Integrating, $S\ge\int\phi\dd\nu_1'\ge A_j+(1-p)2^{-(j+1)}$.
+\end{proof}
+
+This is the step that needs the two rulers: the signs of one channel are switched on without changing the tiles, so the comparison of the two fields costs nothing elsewhere. With the one-ruler source of Section~\ref{sec:oneruler}, in which a refusal is optional, every optimizing background may have refused a diverging index, so the tile-preserving switch is not available and the dichotomy is unproved there.
+
+\subsection{The degree}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one-full}\textup{(a)--(c)}]
+Statement (a) was proved after the theorem, with the bound on $S$ from Lemma~\ref{lem:value}, which also gives (c). For (b): $S$ is right-c.e.\ by Lemma~\ref{lem:rce}. A right-c.e.\ real is computable from the halting problem: for a rational $r$, the statement $S<r$ holds exactly when $U_m(\emptyset)<r$ for some $m$, a question the halting problem answers, and these answers locate $S$ to any precision. Conversely suppose $S$ is given by rationals $s_i$ with $|S-s_i|\le2^{-i}$. By Lemma~\ref{lem:dichotomy},
+\[
+ j\in\cN\iff A_j<S\iff\exists\,m,i:\ U_{j,m}<s_i-2^{-i},
+\]
+so $\cN$ is computably enumerable relative to $S$. The halting set is computably enumerable. Running both searches in parallel decides, for each $j\ge1$, whether program $j$ halts. So the halting problem is computable from $S$; in particular $S$ is not computable.
+\end{proof}
+
+\subsection{The channels}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one-full}\textup{(d),(e)}]
+(d) For $\nu_Z$-almost every $\theta$ the field $(\theta,z_A)$, with the sign $+$ on the lines of the channels $j\in A$ and $0$ elsewhere, is in $\Fix$ by Lemma~\ref{lem:lines}(b), and its law $\nu_A$ is invariant. Its canonical trajectory $X^R$, with the field independent of the innovations, has the law of the stationary trajectory of $\rho_A$, because $X^R_s$ is a function of $R$ and of the innovations up to time $s$. At clean vertices $X^R=R$. For fixed $u$ and $\tau$, the event that all vertices $(u,P,\tau)$, $P\in\Z^4$, are marked is invariant under transverse translations of the flag field, which is an independent field, so its probability is $0$ or $1$; it is at most $p<1$, hence $0$. So almost surely every $(u,\tau)$ has a clean vertex above it, and Definition~\ref{def:extract} returns the tile $\theta(u)$ and the token $z_A(u)$. The extracted field of $\rho_A$ is therefore $(\theta,z_A)$, with law $\nu_A$. The law of the extracted field is determined by $\rho$. This needs one line, because the extracted field is a function of the trajectory and of the flags, and the flags are not functions of the configuration: by the construction of Section~\ref{sec:domination}, $\rho$ determines the joint law of the stationary trajectory and its innovations, since at each time the configuration has law $\rho$ and is independent of the later innovations, which determine the later configurations. So two laws $\rho_A=\rho_{A'}$ have extracted fields with the same law. Finally $\nu_A$ determines $A$: the probability that the origin has level $j$ and token $+$ is $2^{-(j+1)}\one\{j\in A\}$. For the bounds, $\rho_A(g_+)=\int\phi\dd\nu_A$ by Lemma~\ref{lem:lift}, the line through the origin carries $+$ with probability $\Delta_A$, and by Lemma~\ref{lem:oneline} the integrand is at least $1-p$ on that event and at most $p$ off it.
+
+(e) Let program $j$ halt and let $\rho$ be an invariant stationary law with extracted field $(y,z)\in\Fix$. By Lemma~\ref{lem:dichotomy}, $z=0$ on every line of channel $j$. By Theorem~\ref{thm:extraction}(c), a clean vertex over such a line carries the token $0$.
+\end{proof}
+
+A token over a closed channel is thus born from noise. Its ancestry is short: at an unflagged vertex a nonzero token is an output of the rule, so the vertices read by its supporting providers on the same line carried the same sign one step earlier; following such parents gives backward paths of marked vertices, and by Proposition~\ref{prop:noise}(b) a path of this kind of length $T$ from a given vertex has probability at most $\delta_T$, so every such path ends at a flag.
+
+\subsection{Proof of Theorem~\ref{thm:one}}
+
+With $\ell=4$ and the tile set given by Theorem~\ref{thm:sofic}(i), the automaton lives on $\Z^8$ and the lattice model \eqref{eq:energy} on $\Z^9$, with radius $11$ and energies in $\{0,1\}$. The energy \eqref{eq:energy} is defined from the rule $G$ alone, so the model does not depend on $\eps$; the noise rate enters only through the inverse temperature $\beta_\eps$ of \eqref{eq:beta}, a computable real. Let $g_+$ be the indicator of the letters whose token is $+$. Fix a rational $0<\eps\le10^{-30}$; everything in this section and in Sections~\ref{sec:noise}--\ref{sec:domination} was proved for every such $\eps$. By Proposition~\ref{prop:spacetime} the invariant Gibbs states at $\beta_\eps$ are the laws of the stationary trajectories of the invariant stationary laws, with the same means of one-site observables. So (a) is Theorem~\ref{thm:one-full}(a),(b) with $p\le10^{-9}$ from Proposition~\ref{prop:noise}, and (b) follows from (a) and Proposition~\ref{prop:slopes}. For (c), Theorem~\ref{thm:one-full}(c) gives $(1-p)(\frac12+\Delta_\cN)\le S\le p+\frac12+\Delta_\cN$, because the channels $j\in\cN\cup\{0\}$ have total density $\frac12+\Delta_\cN$; and $\mu_A$ is the Gibbs state of the law $\rho_A$ of Theorem~\ref{thm:one-full}(d), for a fixed $\nu_Z$. Finally (d) is Proposition~\ref{prop:thermal}. \qed
+
+\begin{remark}[Dimension eight, conditionally]\label{rem:eight}
+Nothing in Sections~\ref{sec:noise}--\ref{sec:domination} or in this section depends on $\ell$ beyond the bounds of Proposition~\ref{prop:noise}, which hold for $\ell=3$. So if the ruler shift $W_h$ of this section has a tile set on $\Z^3$, as the statement discussed in Remark~\ref{rem:claimed} asserts, then Theorem~\ref{thm:one} holds on $\Z^8$. We state this as a conditional result only. The one-ruler source of Section~\ref{sec:oneruler} does not give the single-model theorem by the present proof: there a refusal is permitted but not forced, while Lemma~\ref{lem:dichotomy} switches a channel on in an optimizing field without changing its tiles and uses that the refusal marks are determined by the rulers.
+\end{remark}
+
+\begin{proposition}[The odd sign of the single model]\label{prop:signed}
+In the model of Theorem~\ref{thm:one}, let $g=g_+-g_-$ with $g_-$ the indicator of the token $-$, and $\Delta=\sum_{j\in\cN\cup\{0\}}2^{-(j+1)}$. Then the largest invariant Gibbs mean of $g$ lies in $[(1-2p)\Delta,\ \Delta]$, and the smallest is its negative.
+\end{proposition}
+\begin{proof}
+The exchange of the tokens $+$ and $-$ preserves the model, sends $g_+$ to $g_-$ and reverses $g_+-g_-$, which gives the last claim. \emph{Lower bound.} Take the canonical lift of the field with $+$ on all lines of open channels, for some $\nu_Z\in\MTI(Z)$. If the line through the origin carries $+$, the token at the origin is $+$ when the origin is clean, so the conditional mean of $g$ is at least $1-2p$. This has probability $\Delta$. If the line carries $0$, exchanging $+$ and $-$ in the token components of the innovations on its fibre preserves their law and, by Lemma~\ref{lem:structure}(b),(c), exchanges the signs of the canonical trajectory on that fibre, whose reference is $0$; so the conditional mean of $g$ is $0$.
+
+\emph{Upper bound.} Let $\rho$ be an invariant stationary law, $X$ its stationary trajectory and $(y,z)$ its extracted field. On the event $\{z(0)=0\}$ every vertex on the fibre of the line through the origin that carries a nonzero token is marked, by Theorem~\ref{thm:extraction}(c). Fix $T\ge1$ and let $X^\circ$ be the trajectory on $[-T,0]$ started from $X_{-T}$ with the tokens on that fibre erased. Its tiles are those of $X$, and $X^\circ\le X$. The event $\{z(0)=0\}$ and the tiles of $X_{-T}$ are $\cF_{-T}$-measurable, and exchanging the signs of the later innovation tokens on the fibre preserves their law given $\cF_{-T}$ and exchanges the signs of $X^\circ$ on the fibre; so $\E[g(X^\circ_0(0))\one\{z(0)=0\}]=0$. If the tokens of $X_0$ and $X^\circ_0$ differ at the origin, Lemma~\ref{lem:discrepancy} gives a backward path of $T$ edges on the fibre, at each vertex of which $X$ has a nonzero token and $X^\circ$ has none; on $\{z(0)=0\}$ these vertices are marked. Hence $|\E[g(X_0(0))\one\{z(0)=0\}]|\le\delta_T$ for all $T$, so this expectation is $0$, and $\rho(g)\le\Prob(z(0)\ne0)\le\Delta$, the last inequality by Lemma~\ref{lem:lines}.
+\end{proof}
+
+The bounds are $(1-2p)\Delta$ and $\Delta$ with $p\le10^{-9}$, so their relative separation is at most $2\cdot10^{-9}$; they do not determine whether the largest mean of the odd sign is computable. Section~\ref{sec:modified} obtains an odd binary sign of halting degree in a modified table.

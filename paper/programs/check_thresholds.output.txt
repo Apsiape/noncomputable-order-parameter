@@ -1,0 +1,24 @@
+PASS: ball and binomial inequalities for r < 400, l = 2, 3, 4
+PASS: generating-function identity, n = 7, 8, 9
+
+ l    y     lambda        kappa         p_bound
+ 2  0.93  1.6264103e-09  6.1246699e-08  1.8653274e-21
+ 2  0.94  1.6419772e-09  3.6222169e-08  5.5401258e-21
+ 2  0.95  2.0420233e-09  2.6538748e-08  2.4687772e-20
+ 3  0.93  3.7175092e-07  1.3999245e-05  9.7453878e-17
+ 3  0.94  4.3786060e-07  9.6592451e-06  3.9396468e-16
+ 3  0.95  6.5344745e-07  8.4923992e-06  2.5280295e-15
+ 4  0.93  9.5593094e-05  3.5998060e-03  6.4445027e-12
+ 4  0.94  1.3135818e-04  2.8977735e-03  3.5461463e-11
+ 4  0.95  2.3524108e-04  3.0572637e-03  3.2770950e-10
+PASS: lambda < 1, kappa <= 1/100, p_bound <= 10^-9 in all nine cases
+PASS: the quoted bounds of Table 3
+PASS: sampled monotonicity in eps
+PASS: flag rate, debit and bounds on c_*
+PASS: Ising sheets, the constant C and the reading channel
+PASS: colour energies
+PASS: thermal decoration
+PASS: addresses
+PASS: routing
+
+PASS: all checks (15228 comparisons)

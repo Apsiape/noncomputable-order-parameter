@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+title: "A noncomputable order parameter at a fixed temperature: one lattice model whose spontaneous magnetization is exactly a computable constant times a sum over the programs that never halt"
+version: 1.0.0
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+keywords: ["order parameter", "spontaneous magnetization", "latent heat", "computability", "halting problem", "Gibbs measures", "phase transitions", "finite-range interactions", "probabilistic cellular automata", "subshifts of finite type"]
+abstract: "Can an order parameter of one lattice model at one temperature fail to be computable? We prove that there is a translation-invariant finite-range model on Z^9, with a finite alphabet and nonnegative integer energies, and a one-site sign, reversed by an exact symmetry of the model, whose largest mean over translation-invariant Gibbs states at inverse temperature log 2 is exactly C times the sum of 4^(-n) over the programs n that never halt, with C computable. So this spontaneous magnetization is Turing equivalent to the halting problem. The same model has a latent heat at log 2 equal to one third of that number; it comes from a second sign, through a decoration that works for any model with integer energies. For a computable family of models on Z^7 it is Pi^0_2-complete to decide whether an odd one-site sign has zero mean in all translation-invariant Gibbs states. The algorithm computing the family is not exhibited: it hard-codes a tile set given by a simulation theorem. The proof uses a comparison theorem for the noisy automata built here, with five shifted copies of each local check and rational noise rate at most 10^(-30): every translation-invariant stationary state is stochastically dominated by the state of the same noisy automaton run from the noise-free field that the state displays. For one model with energies 0 and 1 this makes the largest invariant Gibbs density of a set of letters Turing equivalent to the halting problem; no symmetry reverses that observable, and the temperature depends on an unknown alphabet size. The limits: tile sets are not exhibited; the main model is the space-time model of a noisy computation with unknown couplings, so log 2 only fixes the energy unit; the order is built in and only its value is noncomputable; the oddness comes from a decoupled Ising model; only translation-invariant Gibbs states are controlled."

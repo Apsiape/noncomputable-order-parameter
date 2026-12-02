@@ -1,0 +1,95 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,longtable,enumitem,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathsf{NH}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\ent}{\mathrm{ent}}
+\newcommand{\pay}{\mathrm{pay}}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\be}{\mathbf e}
+\newcommand{\bff}{\mathbf f}
+\newcommand{\mk}{\mathfrak M}
+\newcommand{\Fix}{\mathsf{Fix}}
+\newcommand{\MTI}{\cM_{\mathrm{inv}}}
+\newcommand{\til}{\mathrm{tile}}
+\newcommand{\tok}{\mathrm{tok}}
+\newcommand{\blank}{\mathbf 0}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\lev}{lev}
+\DeclareMathOperator{\perm}{perm}
+\DeclareMathOperator{\mrk}{mark}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={A noncomputable order parameter at a fixed temperature},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{\vspace{-1cm}\LARGE A noncomputable order parameter at a fixed temperature\\[0.3em]\small One lattice model whose spontaneous magnetization is exactly a computable constant times a sum over the programs that never halt}
+\author{Seth Douglas \and Nidhal Mghirbi}
+\date{\small Version 1.0.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract-text}
+\end{abstract}
+\begin{center}
+\resizebox{\textwidth}{!}{\small The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done'').}
+\end{center}
+{\small\tableofcontents}
+\bigskip
+\input{introduction}
+\input{common}
+\input{noise}
+\input{vote}
+\input{table}
+\input{magnet}
+\input{model}
+\input{gibbs}
+\input{reference}
+\input{domination}
+\input{source}
+\input{single}
+\input{family}
+\input{nn}
+\input{modified}
+\input{discussion}
+\appendix
+\input{imports}
+\input{reproducibility}
+\input{references}
+\end{document}

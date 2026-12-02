@@ -1,0 +1,149 @@
+\section{The source: two rulers, refusal marks and their tile sets}\label{sec:source}
+
+Theorem~\ref{thm:transfer} reduces the largest density of signs to an optimization over noise-free fields. This section builds the tile sets whose fields carry the channels of Figure~\ref{fig:rulers}, and states the simulation theorem that all tile sets of the paper come from, including the tile set of Section~\ref{sec:magnet}. Write $v_2$ for the $2$-adic valuation and $\Z_2$ for the compact group of $2$-adic integers, in which $\Z$ is dense; $v_2(0)=\infty$.
+
+\subsection{Two rulers}
+
+For $\alpha\in\Z_2$ and $i\in\Z$ put $\lev_\alpha(i)=v_2(i+\alpha)\in\{0,1,2,\ldots\}\cup\{\infty\}$; it is infinite exactly when $i=-\alpha$, which happens for at most one $i$, and only if $\alpha$ is an integer. Let $h:\N\times\N\to\{0,1\}$ be a total computable function, the \emph{refusal predicate}. The alphabet is $A=\{0,1\}^3$, and a point is $w(i,k)=(x(i,k),x'(i,k),q(i,k))$.
+
+\begin{definition}[Ruler shift]\label{def:rulers}
+$W_h$ is the set of $w\in A^{\Z^2}$ for which there are \emph{phases} $\alpha,\alpha'\in\Z_2$ such that for all $(i,k)$:
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item if $\lev_\alpha(i)$ is finite, then $x(i,k)\equiv\lev_\alpha(i)\pmod2$;
+\item if $\lev_{\alpha'}(k)$ is finite, then $x'(i,k)\equiv\lev_{\alpha'}(k)\pmod2$;
+\item if both are finite, then $q(i,k)=h\bigl(\lev_\alpha(i),\lev_{\alpha'}(k)\bigr)$.
+\end{enumerate}
+\end{definition}
+
+The \emph{column} $i$ has level $\lev_\alpha(i)$ and the \emph{row} $k$ has level $\lev_{\alpha'}(k)$. Nothing is required on a column or row of infinite level. The letters $x$ and $x'$ show only the parity of the level; the next lemma shows that parities determine the phases.
+
+\begin{lemma}[Phase rigidity]\label{lem:rigidity}
+Let $r\ge0$, let $I$ be an interval of at least $2^{r+1}$ consecutive integers and let $\beta,\gamma\in\Z/2^{r+1}$. Suppose a word $x$ on $I$ satisfies $x(i)\equiv v_2(i+\beta)\pmod2$ whenever $i+\beta\not\equiv0\pmod{2^{r+1}}$, and the same with $\gamma$ in place of $\beta$. Then $\beta\equiv\gamma\pmod{2^r}$.
+\end{lemma}
+\begin{proof}
+Otherwise $s=v_2(\beta-\gamma)<r$. Since $|I|\ge2^{r+1}\ge2^{s+2}$ there is $i\in I$ with $i+\gamma\equiv2^{s+1}\pmod{2^{s+2}}$. Then $v_2(i+\gamma)=s+1$, and since $\beta-\gamma\equiv2^s\pmod{2^{s+1}}$, also $v_2(i+\beta)=s$. Both valuations are at most $r$, so both residues are nonzero modulo $2^{r+1}$ and both rules apply at $i$: $x(i)\equiv s+1$ and $x(i)\equiv s\pmod2$.
+\end{proof}
+
+For $r\ge0$ call a pattern on a square of side $2^{r+2}$ \emph{$r$-admissible} if there are $\beta,\beta'\in\Z/2^{r+2}$ such that at every $(i,k)$ of the square: $x(i,k)\equiv v_2(i+\beta)$ if $i+\beta\not\equiv0$; $x'(i,k)\equiv v_2(k+\beta')$ if $k+\beta'\not\equiv0$; and $q(i,k)=h(v_2(i+\beta),v_2(k+\beta'))$ if both are nonzero, the congruences for the letters being modulo $2$ and those for the residues modulo $2^{r+2}$. Admissibility is decidable from $h$. Let $F_h$ be the set of all patterns, on squares of all sides $2^{r+2}$, that are not admissible.
+
+\begin{lemma}[An effective subshift]\label{lem:effective}
+$W_h$ is the subshift defined by the forbidden patterns $F_h$. In particular it is an effectively closed subshift of $A^{\Z^2}$, and an index of the list $F_h$ is computable from an index of $h$.
+\end{lemma}
+\begin{proof}
+If $w\in W_h$ has phases $(\alpha,\alpha')$, every square pattern of $w$ is admissible with $\beta,\beta'$ the residues of $\alpha,\alpha'$: a nonzero residue modulo $2^{r+2}$ has the valuation of $i+\alpha$, which is finite. Conversely let $w$ contain no pattern of $F_h$. For each $r$ the pattern of $w$ on the square $\{-2^{r+1},\ldots,2^{r+1}-1\}^2$ is admissible with some $(\beta_r,\beta_r')$; lift these to integers $(\alpha_r,\alpha_r')$ and let $(\alpha,\alpha')$ be a limit point in $\Z_2^2$. Fix $(i,k)$ with $\lev_\alpha(i)=n<\infty$. For $r$ large along the convergent subsequence, $\alpha_r\equiv\alpha\pmod{2^{n+1}}$, so $v_2(i+\beta_r)=n$, the residue is nonzero, $(i,k)$ lies in the square, and admissibility gives $x(i,k)\equiv n$. The same argument gives (R2) and (R3).
+\end{proof}
+
+\begin{lemma}[The phases]\label{lem:phases}
+The phases of a point of $W_h$ are unique. The map $w\mapsto(\alpha,\alpha')$ from $W_h$ to $\Z_2^2$ is continuous: $\alpha\bmod2^r$ is determined by the letters $x$ on any $2^{r+1}$ consecutive sites of any row. The shift of $w$ by one step in the first coordinate adds $1$ to $\alpha$, and in the second adds $1$ to $\alpha'$. Consequently, for every invariant probability measure on $W_h$ the pair of phases is Haar distributed on $\Z_2^2$: the column through the origin has level $j$ with probability $2^{-(j+1)}$ for every $j\ge0$, and the event that $\alpha$ or $\alpha'$ is an integer has probability zero.
+\end{lemma}
+\begin{proof}
+If $w$ has phases $(\alpha,\alpha')$ then on every row the word $x$ satisfies the hypothesis of Lemma~\ref{lem:rigidity} with $\beta=\alpha\bmod2^{r+1}$, for every $r$. So any residue $\beta$ compatible with $2^{r+1}$ consecutive letters agrees with $\alpha$ modulo $2^r$; this gives uniqueness and continuity. The statement on shifts is immediate from $\lev_\alpha(i+1)=\lev_{\alpha+1}(i)$. The image of an invariant measure is then a probability measure on the compact group $\Z_2^2$ invariant under translation by the dense subgroup $\Z^2$, hence, by continuity of translation, under all translations: it is Haar measure. Under Haar measure $v_2(\alpha)=j$ has probability $2^{-(j+1)}$, and the countable set of integers has measure zero.
+\end{proof}
+
+\begin{lemma}[Which columns are refused]\label{lem:refused}
+Let $w\in W_h$ have phases $(\alpha,\alpha')$ and let $i$ be a column of finite level $j$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $h(j,n)=1$ for some $n$, then $q(i,k)=1$ for some $k$.
+\item If $h(j,n)=0$ for all $n$ and $\alpha'$ is not an integer, then $q(i,k)=0$ for all $k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Every finite $n$ is the level of some row: take an integer $k\equiv2^n-\alpha'\pmod{2^{n+1}}$. At $(i,k)$ both levels are finite and (R3) gives $q(i,k)=h(j,n)=1$. (b) All rows have finite level, so (R3) applies in the whole column.
+\end{proof}
+
+So a refusal in one row closes the whole column, whatever happens in an exceptional row of infinite level, and without a refusal the column is open unless such an exceptional row exists, which has probability zero for an invariant measure.
+
+\subsection{Simulation by tile sets}\label{sec:sofic}
+
+For $w\in A^{\Z^{d}}$ and $c\ge1$ the \emph{trivial extension} of $w$ is $\widehat w\in A^{\Z^{d+c}}$, $\widehat w(x,x')=w(x)$.
+
+\begin{theorem}[Simulation; imported]\label{thm:sofic}
+Let $W\subset A^{\Z^d}$ be an effectively closed subshift over a finite alphabet. For $c$ as below there are a finite set $B$, a nearest-neighbour subshift of finite type $Z\subset B^{\Z^{d+c}}$ and a map $\pi:B\to A$ such that, applying $\pi$ letter by letter, $\pi(Z)=\{\widehat w:w\in W\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $c=2$, every $d\ge1$: Barbieri \cite[Theorem~4.2]{barbieri}; stated by Hochman \cite[Theorem~1.4 and the sentence after it]{hochman}.
+\item $c=1$, $d=1$: Durand, Romashchenko and Shen \cite[Theorem~10]{drs}; Aubrun and Sablik \cite[Theorem~3.1]{aubrun}.
+\end{enumerate}
+\end{theorem}
+
+A subshift is \emph{sofic} if it is a factor of a subshift of finite type under a block map; the sources state that the trivial extension is sofic, and the passage to nearest-neighbour rules and a letter map is the standard higher-block recoding. For (i), use Barbieri's Theorem~4.2 \cite{barbieri} with base group $\Z^d$ and two auxiliary copies of $\Z$. Its sofic shift has projective subdynamics $W$ and is fixed by every shift in the auxiliary directions, so it consists exactly of the trivial extensions of $W$. Standard higher-block recoding gives a nearest-neighbour cover and a letter map. Hochman's Theorem~1.4 and the sentence following it state this conclusion for $\Z^d$: the theorem reads ``A symbolic system is isomorphic to the subaction of a sofic shift if and only if it is effective'', and the next sentence reads ``Specifically, we can realize a $\Z^k$-ESS $X$ as the $\Z^k$-subaction of a $\Z^{k+2}$ sofic shift; in fact, the $\Z^{k+2}$ subshift obtained by extending each configuration in $X$ identically in the directions $e_{k+1},e_{k+2}$ complementary to the subgroup $\Z^k$, is a sofic shift'', where an ESS is an effectively closed subshift. Hochman prints the one-dimensional proof in his Section~5.1 and omits the higher-dimensional modifications. So for the base dimension $d=2$ that Theorem~\ref{thm:one} needs, the printed proof is Barbieri's. In \cite{aubrun} the alignment condition of Sections~3.1 and~3.6 makes the output layer constant in the added direction, and Section~3.7 records the resulting conjugacy, so the simulated system is the trivial extension and not only a projective subaction. Theorem~\ref{thm:one} uses (i) with $d=2$, and Theorems~\ref{thm:magnet} and~\ref{thm:family} use (ii).
+
+\begin{remark}[What the single model needs from \textup{(i)}]\label{rem:slices}
+Section~\ref{sec:single} uses less than the full statement of (i) for $W=W_h$. It uses only that $Z$ is nonempty and that for every $\theta\in Z$ and every choice of the two added coordinates, the restriction of $\pi(\theta)$ to the corresponding plane $\Z^2$ is a point of $W_h$. Indeed, on each plane at fixed auxiliary coordinates the level is decoded from the ruler of that plane; a line, the column that contains it, and the test windows of Lemma~\ref{lem:fixj} stay in one plane; Lemmas~\ref{lem:phases} and~\ref{lem:refused} apply in each plane. The plane through the origin has Haar phases under the logical translations of any invariant law, and the countably many planes give an invariant set of full measure on which no plane has an exceptional row or column. The refusals forced by the rulers close the same indices in every plane, and the channel switch of Lemma~\ref{lem:dichotomy} is Borel and commutes with translations on this set. No surjectivity onto $W_h$ and no equality of the points on different planes is needed. We nevertheless write the text for the trivial extension, where all planes carry the same point. The family of Theorem~\ref{thm:family} does use surjectivity, in Lemma~\ref{lem:lines1}(c) and in Proposition~\ref{prop:uniform}, for case (ii).
+\end{remark}
+
+\begin{remark}[The claimed case $c=1$, $d=2$]\label{rem:claimed}
+Aubrun and Sablik state their Theorem~3.1 for every $d$, prove it for $d=1$ and say that the proof extends; Durand, Romashchenko and Shen state the case $d=2$, with the natural extension in the third direction, in the paragraph after the proof of their Theorem~10. So the statement of Theorem~\ref{thm:sofic} for $c=1$, $d=2$ is claimed in print by two groups, and its proof is not printed. We do not use it in any theorem. It would lower the dimension of the single model by one (Remark~\ref{rem:eight}).
+\end{remark}
+
+Theorem~\ref{thm:sofic} is an existence statement. Theorem~\ref{thm:family} needs the tile set as a computable function of an index of the forbidden list. The following argument obtains this from the existence statement alone, applied once.
+
+\begin{proposition}[A uniform family of tile sets]\label{prop:uniform}
+Fix a finite alphabet $A$, a dimension $d\in\{1,2\}$ and $c$ such that Theorem~\ref{thm:sofic} holds for $(d,c)$. Let $e\mapsto F_e$ be a computable numbering of all computably enumerable sets of finite patterns over $A$ on $\Z^d$, and $W_e$ the subshift with forbidden patterns $F_e$. There is a total computable map $e\mapsto(B_e,Z_e,\pi_e)$ such that $Z_e\subset B_e^{\Z^{d+c}}$ is a nearest-neighbour subshift of finite type, $\pi_e:B_e\to A$, and $\pi_e(Z_e)=\{\widehat w:w\in W_e\}$.
+\end{proposition}
+\begin{proof}
+\emph{One universal subshift.} Let $U\subset(A\times\{0,1\})^{\Z^d}$ consist of the pairs (data, marker) such that: if $d=2$, the marker is constant in the second coordinate; and for every $e$, every $P\in F_e$ and all positions $a,r\in\Z^d$, it is not the case that the data shows the translate of $P$ by $a$ while the marker shows the word $1\,0^e\,1$ on the segment $\{r,r+\be_1,\ldots,r+(e+1)\be_1\}$. This is one computably enumerable list of forbidden patterns, so $U$ is effectively closed. By Theorem~\ref{thm:sofic} fix a finite alphabet $B_*$, a nearest-neighbour subshift of finite type $Z_*\subset B_*^{\Z^{d+c}}$ and a letter map $\pi_*=(\pi^{\mathrm{data}}_*,\pi^{\mathrm{mark}}_*)$ with $\pi_*(Z_*)=\{\widehat u:u\in U\}$. This finite object is a constant of the algorithm.
+
+\emph{Selecting an index.} Given $e$, let $Z'_e$ be the set of $\xi\in Z_*$ such that the marker $\pi^{\mathrm{mark}}_*(\xi)$ has exactly one $1$ in every window $\{x,x+\be_1,\ldots,x+e\,\be_1\}$. A binary sequence with exactly one $1$ in every window of length $e+1$ is periodic with period $e+1$: two consecutive $1$'s are separated by exactly $e$ zeros. So in the marker of a point of $Z'_e$ the word $1\,0^e\,1$ occurs, and no word $1\,0^{e'}\,1$ with $e'\ne e$ occurs. We claim
+\[
+ \pi^{\mathrm{data}}_*(Z'_e)=\{\widehat w:w\in W_e\}.
+\]
+If $\xi\in Z'_e$ then $\pi_*(\xi)=\widehat u$ with $u\in U$; the marker of $u$ shows $1\,0^e\,1$ somewhere, so by the definition of $U$ with all displacements the data of $u$ shows no pattern of $F_e$ anywhere, and the data lies in $W_e$. Conversely let $w\in W_e$ and pair it with a marker of period $e+1$ along $\be_1$, constant in the second coordinate. The pair is in $U$: the only marker word of the form $1\,0^{e'}\,1$ that occurs has $e'=e$, and $w$ shows no pattern of $F_e$. Its trivial extension has a preimage $\xi\in Z_*$, whose marker satisfies the window condition, so $\xi\in Z'_e$.
+
+\emph{Recoding.} $Z'_e$ is defined inside $Z_*$ by a condition on windows of length $e+1$. Let $B_e$ be the set of patterns over $B_*$ on the cube $\{0,\ldots,e+1\}^{d+c}$ in which all neighbouring pairs are allowed in $Z_*$ and all windows of length $e+1$ along $\be_1$ satisfy the marker condition; let $Z_e$ be the configurations of such patterns in which neighbouring patterns agree on the overlap of their cubes; and let $\pi_e$ read the data of the letter at the corner $0$ of the cube. Consistent overlapping patterns are the cube patterns of a unique configuration over $B_*$, every neighbouring pair and every window of which lies in one cube. So $Z_e$ is a nearest-neighbour subshift of finite type conjugate to $Z'_e$, and $\pi_e(Z_e)=\pi^{\mathrm{data}}_*(Z'_e)$. The set $B_e$ is found by a finite search over patterns, without deciding whether a pattern extends to a configuration, and the construction is computable from $e$ and the fixed description of $(B_*,Z_*,\pi_*)$.
+\end{proof}
+
+No table of a cover was generated for this paper; the tile sets are the objects whose existence the cited theorems assert.
+
+\subsection{The tile set of a refusal predicate}\label{sec:tileset}
+
+Let $\ell=4$, fix a refusal predicate $h$, and let $(B,Z,\pi)$ be given by Theorem~\ref{thm:sofic}(i) for $W=W_h$, with $d=2$ and $c=2$. (Everything below holds verbatim for $\ell=3$ whenever a tile set with $c=1$ exists for $W_h$; see Remark~\ref{rem:claimed}.) Logical sites are $u=(i,k,\cdot)$, and $\be_2$ is the direction of the row coordinate $k$, so a line lies in one column $i$ and runs through all rows. The permission bit is
+\[
+ \perm(t)=1\iff\text{the }q\text{-component of }\pi(t)\text{ is }0 .
+\]
+For $\theta\in Z$ let $w$ be the point of $W_h$ with $\pi(\theta)=\widehat w$, write $\alpha(\theta),\alpha'(\theta)$ for its phases, and $\lev(\theta)=v_2(\alpha(\theta))$ for the level of the column through the origin. These are continuous functions of $\theta$ where finite, and translations of $\theta$ in the directions beyond the first two do not change them.
+
+\begin{lemma}[Which lines can carry a sign]\label{lem:lines}
+Let $(\theta,z)\in\Fix$ with $\theta\in Z$, and let $\lambda$ be a line in a column of finite level $j$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $h(j,n)=1$ for some $n$, then $z=0$ on $\lambda$.
+\item If $h(j,n)=0$ for all $n$ and $\alpha'(\theta)$ is not an integer, then every tile on $\lambda$ is permitted, and replacing $z$ on $\lambda$ by any constant in $\{0,+,-\}$ gives a point of $\Fix$.
+\end{enumerate}
+For every $\nu\in\MTI(Z)$: $\nu(\lev=j)=2^{-(j+1)}$ for all $j\ge0$, and $\nu$-almost surely both phases are non-integers and every column has finite level.
+\end{lemma}
+\begin{proof}
+A site $(i,k,\cdot)$ is permitted exactly when $q(i,k)=0$. By Definition~\ref{def:fix}(ii) a nonzero token forces its whole line to be permitted, and any constant sign on a fully permitted line is allowed. Now apply Lemma~\ref{lem:refused}. The projection of $\nu$ to $W_h$ is invariant under the two ruler shifts, so Lemma~\ref{lem:phases} gives the last statement.
+\end{proof}
+
+\begin{definition}[Channels]\label{def:channels}
+For $j\ge0$ the \emph{channel $j$} of a point $\theta\in Z$ is the set of lines in columns of level $j$. It is \emph{open} if $h(j,n)=0$ for all $n$.
+\end{definition}
+
+By Lemma~\ref{lem:lines}, channel $j$ meets the line through the origin with probability $2^{-(j+1)}$ under every invariant measure on $Z$, and a closed channel carries no sign in any legal field. The lines of an open channel are fully permitted almost surely under every invariant measure on $Z$, and then can carry any signs. The qualification is needed: in a tiling whose second phase is an integer, the row of infinite level is unconstrained, and if it carries refusal marks every line is closed, also on nominally open channels. Such tilings have probability zero under every invariant measure.
+
+\subsection{One ruler: the source of the family}\label{sec:oneruler}
+
+The family of Theorem~\ref{thm:family} does not need a second ruler. It needs a source in which a refusal may be absent only at levels where a program diverges. For an index $e$ let $W^1_e$ be the set of $w=(x,q)\in(\{0,1\}^2)^{\Z}$ for which there is a phase $\alpha\in\Z_2$ such that at every $i$ of finite level $j=\lev_\alpha(i)$:
+\[
+ x(i)\equiv j\pmod2,\qquad\text{and}\qquad q(i)=0\ \text{ only if }\ \varphi_e(j)\text{ is undefined}.
+\]
+The letter $q(i)=1$ is always allowed.
+
+\begin{lemma}[The one-ruler shift]\label{lem:oneruler}
+$W^1_e$ is an effectively closed subshift of $(\{0,1\}^2)^\Z$, and an index of a list of forbidden patterns defining it is computable from $e$. The phase of a point is unique and is Haar distributed under every invariant measure, as in Lemma~\ref{lem:phases}. If $\varphi_e$ is total, every point has $q(i)=1$ at every site of finite level. If $\varphi_e(j)$ is undefined, there is an invariant measure on $W^1_e$ under which, almost surely, $q(i)=0$ exactly at the sites of level $j$.
+\end{lemma}
+\begin{proof}
+Call a pattern on an interval of length $2^{r+2}$ admissible if there is $\beta\in\Z/2^{r+2}$ such that at every $i$ of the interval with $i+\beta\not\equiv0\pmod{2^{r+2}}$: $x(i)\equiv v_2(i+\beta)\pmod2$, and if $q(i)=0$ then the computation of $\varphi_e(v_2(i+\beta))$ does not halt within $r$ steps. This is decidable, uniformly in $e$. Every pattern of a point of $W^1_e$ is admissible, with $\beta$ the residue of its phase. Conversely let $w$ have only admissible patterns, choose a residue $\beta_r$ for its pattern on $\{-2^{r+1},\ldots,2^{r+1}-1\}$, lift to integers and let $\alpha$ be a limit point in $\Z_2$. If $\lev_\alpha(i)=n$ is finite then, for $r$ large along the subsequence, $v_2(i+\beta_r)=n$; so $x(i)\equiv n$, and if $q(i)=0$ then $\varphi_e(n)$ does not halt within $r$ steps for arbitrarily large $r$, that is, $\varphi_e(n)$ is undefined. Uniqueness and the Haar law of the phase are proved as in Lemma~\ref{lem:phases}, which uses the letters $x$ only. The statement for total $\varphi_e$ is the definition. If $\varphi_e(j)$ is undefined, for a non-integer $\alpha$ let $w_\alpha$ have $x(i)\equiv\lev_\alpha(i)$ and $q(i)=0$ exactly where $\lev_\alpha(i)=j$; then $w_\alpha\in W^1_e$, the shift of $w_\alpha$ is $w_{\alpha+1}$, and the image of Haar measure under $\alpha\mapsto w_\alpha$ is the required measure.
+\end{proof}
+
+Let $(B_e,Z_e,\pi_e)$ be the tile sets given by Proposition~\ref{prop:uniform} for $W^1_e$, with $d=1$ and $c=1$; they are computable from $e$ and rest on Theorem~\ref{thm:sofic}(ii). Here $\ell=2$, logical sites are $u=(i,l)$, and the lines run in the added direction $\be_2$. The permission bit is again $\perm(t)=1$ exactly when the $q$-component of $\pi_e(t)$ is $0$; it is constant on lines. For $\theta\in Z_e$ the phase $\alpha(\theta)$ and the level $\lev(\theta)=v_2(\alpha(\theta))$ of the column through the origin are defined as before.
+
+\begin{lemma}[Lines of the one-ruler tile set]\label{lem:lines1}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Under every $\nu\in\MTI(Z_e)$ the column through the origin has level $j$ with probability $2^{-(j+1)}$, and almost surely every column has finite level.
+\item If $\varphi_e$ is total, then for every $\nu\in\MTI(\Fix)$, almost surely $z=0$.
+\item If $\varphi_e(j)$ is undefined, there is $\nu_Z\in\MTI(Z_e)$ under which, almost surely, the fully permitted lines are exactly the lines in columns of level $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The projection of $\nu$ to $W^1_e$ is invariant under the ruler shift; apply Lemma~\ref{lem:oneruler}. (b) Conditioned on nonblank tiles, the law of $\theta$ is invariant, so by (a) all columns have finite level, hence $q=1$ on them, no tile is permitted, and Definition~\ref{def:fix}(ii) gives $z=0$. (c) The trivial extension of the measure of Lemma~\ref{lem:oneruler} is an invariant measure on $\pi_e(Z_e)$. It is the image of some probability measure on the compact set $Z_e$; average that measure over the translations in growing boxes and take a weak limit $\nu_Z$. It is invariant, and its image is unchanged because the image measure is itself invariant.
+\end{proof}

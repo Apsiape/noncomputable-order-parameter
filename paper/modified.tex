@@ -1,0 +1,47 @@
+\section{Modified tables for the model with energies \texorpdfstring{$0$}{0} and \texorpdfstring{$1$}{1}}\label{sec:modified}
+
+Theorem~\ref{thm:one} gives a noncomputable largest mean for an indicator. Proposition~\ref{prop:signed} gives two-sided bounds for the largest mean of its odd token sign, and its computability remains open here. The zero-field thermal pressure of the models of Theorems~\ref{thm:family} and~\ref{thm:one} is analytic. This section modifies the tables to obtain a binary odd sign of halting degree and a latent heat. The results are not about the models of those theorems: each concerns a model obtained from one of them by adding components at every site and modifying the local energies as stated (Lemma~\ref{lem:private}). They show that an odd sign and a thermal effect of halting degree can also be reached from the comparison theorem; what Theorem~\ref{thm:magnet} adds to them is the exact value and the exact symmetry in one table.
+
+Throughout this section $\eps=r/s$ is the rational noise rate, so that in \eqref{eq:beta}
+\[
+ q=e^{-\beta}=\frac ab,\qquad a=r,\quad b=M(s-r)+r,\qquad\text{and}\qquad a+bq^2=(a+b)q .
+\]
+The last identity is what makes two different colourings weigh the same at $\beta$.
+
+\subsection{A binary odd sign of halting degree}
+
+\begin{corollary}[Binary odd sign; modified table]\label{cor:binary}
+Let $(\cA,E,\beta,g_+)$ be the model of Theorem~\ref{thm:one}. Consider the model on $\Z^9$ with letters $(\sigma^1,\sigma^2,c,\omega)\in\cA\times\cA\times\{1,\ldots,a+b\}\times\{-1,1\}$, the same stencil, and the energy in $\{0,1\}$
+\[
+ E'=\begin{cases}0,&E(\sigma^1)+E(\sigma^2)=0,\\ \one\{c>a\},&E(\sigma^1)+E(\sigma^2)=1,\\ 1,&E(\sigma^1)+E(\sigma^2)=2,\end{cases}
+\]
+at inverse temperature $2\beta$, where $E(\sigma^i)$ is the energy of copy $i$ at the vertex and $c$ is the colour at the vertex. Let $\chi\in\{-1,1\}$ be the one-site sign equal to $g_+(\sigma^1)-g_+(\sigma^2)$ when this is nonzero and to $\omega$ otherwise. The exchange of the two copies together with the reversal of $\omega$ preserves $E'$ and reverses $\chi$. The largest invariant Gibbs mean of $\chi$ is $S-S_0$ and the smallest is $-(S-S_0)$; both are attained; the pressure in the field of $\chi$ has slopes $\pm(S-S_0)$ at zero field; and $S-S_0$ is right-c.e.\ and Turing equivalent to the halting problem.
+\end{corollary}
+\begin{proof}
+At inverse temperature $2\beta$ the weight of a vertex is $q^{2E'}$. Its sum over the colour $c$ and the free letter $\omega$ is $2(a+b)$, $2(a+bq^2)=2(a+b)q$ or $2(a+b)q^2$ according as $E(\sigma^1)+E(\sigma^2)$ is $0$, $1$ or $2$: it is $2(a+b)\,q^{E(\sigma^1)}q^{E(\sigma^2)}$. So the visible model of Lemma~\ref{lem:private}, with $(c,\omega)$ as the colour, is the pair of two non-interacting copies of the original model at inverse temperature $\beta$. The marginals $\mu_1,\mu_2$ of an invariant Gibbs state of the pair on the two copies are invariant Gibbs states of the original model, because the conditional law of one copy in a finite set given the rest does not involve the other copy; and the product of two invariant Gibbs states of the original model is an invariant Gibbs state of the pair. In a lift, $\omega$ is a fair sign independent of the visible letters, since the weights do not depend on it. Hence, for every invariant Gibbs state of the decorated model, the mean of $\chi$ is $\mu_1(g_+)-\mu_2(g_+)$, which lies between $S_0-S$ and $S-S_0$ by Theorem~\ref{thm:one}(a), and the bounds are attained by the lifts of the products of extremal states. The slopes follow from Proposition~\ref{prop:slopes}. Finally $S$ is right-c.e.\ of halting degree and $S_0$ is computable.
+\end{proof}
+
+In the same way the sign $g_e\in\{-1,0,1\}$ of Theorem~\ref{thm:family} becomes binary: add a free letter $\omega\in\{-1,1\}$ at every site, read $\omega$ where $g_e=0$, and let the involution also reverse $\omega$. The means of the sign in invariant Gibbs states are unchanged, and so are the conclusions of Theorem~\ref{thm:family}.
+
+\subsection{An ordinary latent heat}
+
+\begin{corollary}[Latent heat; modified table]\label{cor:latent}
+Let $(\cA,E,\beta,g_+)$ be the model of Theorem~\ref{thm:one}. Add to every site a private colour $c\in\{1,\ldots,a+b\}$ and the on-site energy
+\[
+ u(\sigma_x,c)=\begin{cases}2\cdot\one\{c>a\},&g_+(\sigma_x)=1,\\ 1,&g_+(\sigma_x)=0,\end{cases}
+\]
+so that the energy of a vertex is $E+u\in\{0,1,2,3\}$. Let $\bar c=(b-a)/(a+b)>0$. At inverse temperature $\beta$ the energies per site of the invariant Gibbs states of this model fill the interval between $\eps(1-\frac1M)+1-\bar c\,S$ and $\eps(1-\frac1M)+1-\bar c\,S_0$. Hence its pressure, as a function of the inverse temperature at zero field, has at $\beta$ a jump of slope
+\[
+ \bar c\,(S-S_0),
+\]
+which is right-c.e.\ and Turing equivalent to the halting problem. This number is the difference between the largest and the smallest energy per site of an invariant Gibbs state at $\beta$, the latent heat. It is the jump of the derivative of the dimensionless pressure with respect to the \emph{inverse} temperature; with respect to the temperature the jump carries the factor of the change of variable, and differentiability is the same in either variable. This thermal kink belongs to the decorated table; the original table has none (Proposition~\ref{prop:thermal}).
+
+For the family of Theorem~\ref{thm:family}, on $\Z^7$, take colours $c\in\{1,\ldots,2(a_e+b_e)\}$ and the on-site energy that is $2\cdot\one\{c>2a_e\}$ where $g_e=1$, is $1$ where $g_e=-1$, and where $g_e=0$ is $0$ for $c\le a_e$, $2$ for $a_e<c\le a_e+b_e$ and $1$ for $c>a_e+b_e$. The jump of slope of the pressure in the inverse temperature at $\beta_e$ is $\bar c_e\,m^*_e$. So for this decorated family, differentiability of the pressure in the temperature at $\beta_e$ is $\Pi^0_2$-complete.
+\end{corollary}
+\begin{proof}
+At inverse temperature $\beta$ the sum over colours of $q^{u}$ is $a+bq^2=(a+b)q$ where $g_+=1$ and $(a+b)q$ where $g_+=0$: a constant. By Lemma~\ref{lem:private} the invariant Gibbs states of the decorated model at $\beta$ are the lifts of those of the original model. In a lift the mean of $u$ given $g_+=1$ is $2bq^2/((a+b)q)=2a/(a+b)=1-\bar c$, and given $g_+=0$ it is $1$. With Proposition~\ref{prop:thermal}(b), the energy per site of the lift of $\mu$ is $\eps(1-\frac1M)+1-\bar c\,\mu(g_+)$, and $\mu(g_+)$ ranges over $[S_0,S]$ because the invariant Gibbs states form a convex set. Proposition~\ref{prop:slopes}, which is stated for bounded local energies and observables, applied with minus the local energy $E+u$ at the origin in place of $g$ and $\beta'-\beta$ in place of $h$, shows that the one-sided derivatives in $\beta'$ of the pressure at $\beta$ are minus the smallest and minus the largest energy per site of an invariant Gibbs state; their difference is $\bar c(S-S_0)$.
+
+For the family, the three sums over colours are $2a_e+2b_eq^2$, $2(a_e+b_e)q$ and $a_e+b_eq^2+(a_e+b_e)q$, all equal to $2(a_e+b_e)q$ at $\beta_e$, and the mean of $u$ is $1-\bar c_e$, $1$ and $1-\bar c_e/2$ where $g_e$ is $1$, $-1$ and $0$; that is, $1-\frac{\bar c_e}2-\frac{\bar c_e}2g_e$. The energies per site fill an interval of length $\frac{\bar c_e}{2}\cdot2m^*_e$. So the pressure is differentiable in the temperature at $\beta_e$ exactly when $m^*_e=0$, that is, when $\varphi_e$ is total. For membership in $\Pi^0_2$: the pressure of a model with integer energies is computable uniformly in a computable inverse temperature, as in Remark~\ref{rem:ceiling}, and by convexity the jump of slope at $\beta_e$ is the infimum over rational $0<t<\beta_e$ of the symmetric quotients $[\cP(\beta_e+t)+\cP(\beta_e-t)-2\cP(\beta_e)]/t$; the restriction $t<\beta_e$ is semidecidable and leaves arbitrarily small positive rationals. The jump vanishes exactly when for every $k$ some quotient is strictly below $2^{-k}$, a $\Pi^0_2$ condition as in Remark~\ref{rem:ceiling}.
+\end{proof}
+
+The decoration is tuned to the designated temperature: the two colourings weigh the same only at $\beta$. Away from $\beta$ the decorated model is not the space-time model of an automaton, and we claim nothing about it there.

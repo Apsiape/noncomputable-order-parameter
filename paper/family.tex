@@ -1,0 +1,65 @@
+\section{A family: vanishing order is \texorpdfstring{$\Pi^0_2$}{Pi02}-complete}\label{sec:family}
+
+Fix a rational $0<\eps\le10^{-30}$ and $\ell=2$. For an index $e$ let $(B_e,Z_e,\pi_e)$ be the one-ruler tile set of Section~\ref{sec:oneruler}, with its permission bit, let $\cA_e=(B_e\sqcup\{0\})\times\{0,+,-\}$, and consider the channel automaton of $Z_e$ on $\Z^2\times\Z^4$ at rate $\eps$. Its odd sign is $g=g_+-g_-$, the token at the origin read as a number in $\{-1,0,1\}$.
+
+\begin{theorem}[The family of automata]\label{thm:family-full}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\varphi_e$ is total, then $\rho(g)=0$ for every invariant stationary law $\rho$.
+\item If $\varphi_e(j)$ is undefined, some invariant stationary law has $\rho(g)\ge(1-2p)\,2^{-(j+1)}$.
+\item The set of values $\rho(g)$ over invariant stationary laws is symmetric about $0$.
+\item There is a computable double sequence of rationals $U_{e,m}$, nonincreasing in $m$, with $\lim_mU_{e,m}=\max_\rho\rho(g)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(c) The exchange of the tokens $+$ and $-$ commutes with the rule (Lemma~\ref{lem:structure}(c)) and preserves the law of the innovations, so it maps invariant stationary laws to invariant stationary laws, and it reverses $g$.
+
+(a) Let $\varphi_e$ be total, $\rho$ an invariant stationary law, $X$ its stationary trajectory and $(y,z)$ its extracted field, whose law is in $\MTI(\Fix)$ by Theorem~\ref{thm:extraction}. By Lemma~\ref{lem:lines1}(b), $z=0$ almost surely, and by Theorem~\ref{thm:extraction}(c) every vertex at which $X$ carries a nonzero token is marked.
+
+Fix $T\ge1$ and let $X^\circ$ be the trajectory on $[-T,0]$ started from $X_{-T}$ with all tokens erased, driven by the same innovations.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The tiles of $X^\circ$ and $X$ coincide (Lemma~\ref{lem:structure}(a)) and $X^\circ\le X$ (Lemma~\ref{lem:monotone}). So at every vertex the token of $X^\circ$ is either that of $X$ or $0$.
+\item $X^\circ_0$ is a function of the tiles of $X_{-T}$ and of the innovations after time $-T$. Exchanging $+$ and $-$ in the token components of these innovations preserves their joint law with $X_{-T}$: by \eqref{eq:fresh} they are independent of $X_{-T}$, and given its flag and its tile component, the token component of an innovation is uniform on $\{0,+,-\}$. The exchange turns $X^\circ$ into its sign-exchanged image, because the rule commutes with the exchange and the erased start is unchanged by it. Hence $\E[g(X^\circ_0(0))]=0$.
+\item If the tokens of $X_0$ and $X^\circ_0$ differ at the origin, Lemma~\ref{lem:discrepancy} gives a backward path of $T$ edges whose vertices are discrepancies; by (i) $X$ carries a nonzero token at each of them, so they are marked, and $B_T(0,0)$ occurs.
+\end{enumerate}
+Since $|g|\le1$, (ii) and (iii) give $|\rho(g)|=|\E[g(X_0(0))-g(X^\circ_0(0))]|\le\delta_T$. Letting $T\to\infty$, $\rho(g)=0$.
+
+(b) Let $\varphi_e(j)$ be undefined and take $\nu_Z$ from Lemma~\ref{lem:lines1}(c). Let $\rho$ be the canonical lift of the field with tiles $\theta\sim\nu_Z$, the sign $+$ on the fully permitted lines and $0$ elsewhere; this field is in $\Fix$. Condition on the field. If the line through the origin carries $+$, an event of probability $2^{-(j+1)}$, the token at the origin is $+$ whenever the origin is clean, so the conditional mean of $g$ is at least $(1-p)-p$. If it carries $0$, exchange $+$ and $-$ in the token components of the innovations on the fibre of that line only: their law is preserved, and by Lemma~\ref{lem:structure}(b),(c) the tokens of the canonical trajectory on that fibre, whose reference is $0$, are exchanged; so the conditional mean of $g$ is exactly $0$. Hence $\rho(g)\ge(1-2p)2^{-(j+1)}$.
+
+(d) Let $\Lambda_m=\{-m,\ldots,m\}^{6}$ and let $N'\subset\Z^6$ be the set of spatial offsets of the parents of a site. For a finite $F$ with $F+N'\subset\Lambda_m$ and a pattern $c$ on $F$, the probability that one step of the automaton produces $c$ on $F$ from a pattern $w$ on $F+N'$ is the rational number $K(c\mid w)=\prod_{v\in F}\mathsf k(c_v\mid w)$, where $\mathsf k$ denotes the kernel \eqref{eq:kernel} of the automaton (written $p(\cdot\mid\cdot)$ there; in this section $p$ is the mark probability). Let $D_{e,m}$ be the polytope of probability vectors $\varpi$ on $\cA_e^{\Lambda_m}$ that are locally invariant, as in the proof of Lemma~\ref{lem:rce}, and \emph{locally stationary}: $\varpi(c\text{ on }F)=\sum_w\varpi(w\text{ on }F+N')\,K(c\mid w)$ for all such $F$ and $c$. Put $U_{e,m}=\max_{\varpi\in D_{e,m}}\sum_w\varpi(w)g(w_0)$, a rational linear program computable from $e$ and $m$. The restriction of an invariant stationary law lies in $D_{e,m}$, restriction maps $D_{e,m+1}$ into $D_{e,m}$, and a weak limit of extensions of maximizers is invariant and satisfies every stationarity equation, hence is an invariant stationary law. So $U_{e,m}$ decreases to $\max_\rho\rho(g)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:family}}
+
+The models are the lattice models \eqref{eq:energy} of the automata above, on $\Z^7$, with the common stencil $N$ of radius $11$, alphabets $\cA_e$ and inverse temperatures $\beta_e=\log((|\cA_e|(1-\eps)+\eps)/\eps)$, all computable from $e$. The exchange of the tokens $+$ and $-$ is an involution of $\cA_e$ that preserves the energy and reverses $g_e=g$. By Proposition~\ref{prop:spacetime}, invariant Gibbs states and invariant stationary laws correspond, with equal means of $g$. So (a) is Theorem~\ref{thm:family-full}(a), and (b) is Theorem~\ref{thm:family-full}(b),(c) with $p\le10^{-9}$.
+
+(c) By (a), (b) and the symmetry, $m^*_e=0$ exactly when $\varphi_e$ is total, and by Proposition~\ref{prop:slopes} and the symmetry, the pressure is differentiable at $h=0$ exactly when $m^*_e=-m^*_e$, that is, when $m^*_e=0$. The set of indices of total functions is $\Pi^0_2$-complete, and $e\mapsto(\cA_e,E_e,\beta_e)$ is computable; this gives hardness. For membership, $m^*_e\ge0$ and by Theorem~\ref{thm:family-full}(d)
+\[
+ m^*_e=0\iff\forall k\ \exists m:\ U_{e,m}<2^{-k},
+\]
+a $\Pi^0_2$ condition. \qed
+
+\begin{remark}\label{rem:family-scope}
+On the total side the theorem says that the order parameter of $g$ vanishes, not that the invariant Gibbs state is unique: the blank field and the tilings of $Z_e$ lift to different invariant states, which differ in their tiles. The inverse temperature $\beta_e$ depends on $e$ through the size of the alphabet; Corollary~\ref{cor:common} gives a variant with a common temperature. The same proof applies to the two-ruler source with the refusal predicate that equals $1$ at $(j,n)$ exactly when $\varphi_e(j)$ halts in exactly $n$ steps, $j,n\ge0$; with Theorem~\ref{thm:sofic}(i) and Proposition~\ref{prop:uniform} for $d=2$, $c=2$ it gives the same theorem on $\Z^9$. In this version, every open channel is fully permitted almost surely under each invariant tiling law.
+\end{remark}
+
+\begin{corollary}[A common temperature, with integer energies]\label{cor:common}
+There is a computable map from indices $e$ to positive integers $L_e$ and to models on $\Z^7$ with the stencil $N$ of Theorem~\ref{thm:family}, alphabets $\cA_e$ and energies $L_eE_e:\cA_e^N\to\{0,L_e\}$, such that the conclusions \textup{(a)--(c)} of Theorem~\ref{thm:family} hold for all of them at the single inverse temperature $\log2$.
+\end{corollary}
+\begin{proof}
+Let $M_e=|\cA_e|$, and compute from $e$ a positive integer $L_e$ so large that
+\[
+ \eps_e:=\frac{M_e}{2^{L_e}+M_e-1}\le10^{-30}.
+\]
+This is a rational noise rate in the range of Proposition~\ref{prop:noise}. Run the channel automaton of $Z_e$ at the rate $\eps_e$ in place of the common rate. Theorem~\ref{thm:family-full} holds for it: parts (a)--(c) were proved for every rate in $(0,10^{-30}]$, with the same bound $p\le10^{-9}$, and in part (d) the kernel is rational and computable from $e$. For this rate, $M_e(1-\eps_e)+\eps_e=M_e2^{L_e}/(2^{L_e}+M_e-1)$, so in \eqref{eq:beta} $q=e^{-\beta}=2^{-L_e}$ and the inverse temperature of the model $E_e$ is $L_e\log2$. The model with energy $L_eE_e$ at inverse temperature $\log2$ has the same Boltzmann factors, hence the same Gibbs states and the same pressure in the dimensionless field of $g_e$. The proof of Theorem~\ref{thm:family} applies verbatim.
+\end{proof}
+
+The same rescaling, applied to the decorated family of Corollary~\ref{cor:latent}, gives integer-energy models for which differentiability of the pressure in the inverse temperature at $\log2$ is $\Pi^0_2$-complete: multiplying an energy table by $L_e$ multiplies the gap between the largest and smallest energies per site by $L_e$.
+
+\begin{remark}[A different family with the same zero test; sketch]\label{rem:second-proof}
+A different family on $\Z^7$ at inverse temperature $\log2$ gives the same $\Pi^0_2$-complete zero-order and field-differentiability tests, without the comparison theorem. It does not reproduce the quantitative bound of Theorem~\ref{thm:family}(b). We sketch it; nothing in this paper rests on it.
+
+One takes a noisy automaton on $\Z^2\times\Z^4$ in which a site carries a tile or a blank; a provider offers the tile at its centre when the transverse neighbours of the centre carry the same tile and its logical neighbours carry matching tiles; and four agreeing providers decide. A marker tile carries in addition a tag $+$ or $-$, copied by majority from the centres of the agreeing providers, with the tag of the first agreeing provider in a fixed order on a tie; so tags are read only along one logical site, and the letters without their tags evolve without reading the tags. Noise replaces a letter by a uniformly chosen tile or blank, with an independent fair tag when the tile is a marker. The one-site sign is the tag on a marker tile and zero on blank and nonmarker letters. The kernel is positive and rational; it is compiled at $\log2$ by \eqref{eq:compile}--\eqref{eq:compile-sum}, and the entropy argument of Proposition~\ref{prop:spacetime} applies to the normalized kernel. For the tile set, use Definition~\ref{def:address} with $H_e=\{n\ge1:\varphi_e(n-1)\text{ halts}\}$.
+
+The arguments of Lemma~\ref{lem:vote-coherence} and Proposition~\ref{prop:frozen} give a frozen tiling of the letters without their tags. The trajectory without tags and its innovations are independent of the fair tag coins. On a logical site whose frozen tile is not a marker every marker is at a marked vertex, and a backward path of tag dependence stays at that logical site. The absence of infinite marked paths (Proposition~\ref{prop:noise}) and finite branching make the tag a function of finitely many fair coins, and its conditional mean is zero by reversal of the tags. Conversely, starting from a transverse clone of a legal tiling with the largest density of markers and all tags plus, any disagreement with that reference is marked; a stationary joint limit retaining the reference gives a mean of at least $1-2p$ at a reference marker, and zero mean at the other sites by the same tag argument. So the largest mean of the sign lies between $(1-2p)\vartheta_{H_e}$ and $\vartheta_{H_e}$, with $p$ from Proposition~\ref{prop:noise}, and it vanishes exactly when $\varphi_e$ is total. If $\varphi_e(j)$ is undefined this gives at least $(1-2p)4^{-(j+1)}$, which is smaller than the bound $(1-2\cdot10^{-9})2^{-(j+1)}$ of Theorem~\ref{thm:family}(b).
+\end{remark}

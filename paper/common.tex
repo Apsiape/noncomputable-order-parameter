@@ -1,0 +1,65 @@
+\section{Common tools}\label{sec:common}
+
+Three tools are shared by the two constructions: the relation between the slopes of the pressure and the extreme means over invariant Gibbs states, a lemma on letters that enter no observable, and the geometry of five shifted checks. ``Invariant'' always means invariant under every translation of the lattice in question.
+
+\subsection{The slopes of the pressure}
+
+\begin{proposition}[Slopes]\label{prop:slopes}
+Let $E$ be a bounded local energy on $\cA^{\Z^D}$ with finitely many values, for instance a model $E:\cA^N\to\{0,1,2,\ldots\}$, let $\beta>0$, and let $g$ be a bounded local observable, for instance a one-site observable. The pressure \eqref{eq:pressure-def}, with the translates of $E$ and of $g$ in the exponent, is a convex function of $h$, and
+\[
+ \cP_\beta'(0+)=\max_\mu\mu(g),\qquad\cP_\beta'(0-)=\min_\mu\mu(g),
+\]
+with $\mu$ ranging over the invariant Gibbs states at inverse temperature $\beta$ and zero field. In particular $\cP_\beta$ is differentiable at $h=0$ exactly when all these states give $g$ the same mean.
+\end{proposition}
+\begin{proof}
+By the variational principle \cite[Theorem~15.39]{georgii}, $\cP_\beta(h)=\max_\mu[\ent(\mu)-\beta\mu(E)+h\mu(g)]$ over invariant measures, with $E$ the term at the origin, and for $h=0$ the maximizers are the invariant Gibbs states. As a maximum of affine functions of $h$ the pressure is convex. If $\mu_0$ maximizes at $h=0$, then $\cP_\beta(h)\ge\cP_\beta(0)+h\mu_0(g)$, so $\cP'_\beta(0+)\ge\mu_0(g)$. For $h>0$ let $\mu_h$ be a maximizer at $h$. Then $\cP_\beta(h)=[\ent(\mu_h)-\beta\mu_h(E)]+h\mu_h(g)\le\cP_\beta(0)+h\mu_h(g)$, so the difference quotient is at most $\mu_h(g)$. Let $\mu_*$ be a weak limit of $\mu_h$ along a sequence $h\downarrow0$. The entropy per site is upper semicontinuous on the invariant measures of a full shift over a finite alphabet, $g$ and $E$ are continuous, and $\cP_\beta$ is continuous, so
+\[
+ \ent(\mu_*)-\beta\mu_*(E)\ge\limsup\,[\cP_\beta(h)-h\mu_h(g)]=\cP_\beta(0);
+\]
+thus $\mu_*$ is an invariant Gibbs state at zero field, and $\cP_\beta'(0+)\le\lim\mu_h(g)=\mu_*(g)$. The set of maximizers is compact, so the maximum of $\mu(g)$ is attained. Replacing $g$ by $-g$ gives the left derivative. The argument uses only that $E$ and $g$ are local, bounded and continuous.
+\end{proof}
+
+The proposition says nothing about the pressure in a nonzero field beyond convexity. All our statements about the dependence on a field are the two slopes at zero.
+
+\begin{remark}[The ceiling]\label{rem:ceiling}
+Consider an effectively given family of finite-range interactions with finitely many rational energy values, computable inverse temperatures and rational local observables. Then $\cP_\beta(h)$ is computable, uniformly in the member of the family and in rational $h$ \cite[Section~3.3, Proposition~14 and the uniformity paragraph at the end of its proof]{gst}: finite boxes give it with an error of the order of surface over volume, with a constant computed from the finite description of the interaction. By convexity $\cP_\beta'(0+)=\inf_{h>0}(\cP_\beta(h)-\cP_\beta(0))/h$, an infimum over rational $h$ of uniformly computable reals. So the largest invariant Gibbs mean of $g$ is always right-c.e. For any effectively given such family, the nonnegative jump at zero is the infimum over positive rational $t$ of $[\cP_\beta(t)+\cP_\beta(-t)-2\cP_\beta(0)]/t$. It vanishes exactly when for every $k$ some such quotient is strictly below $2^{-k}$. Strict comparison with a rational is semidecidable from a computable name of the quotient. Combining the search and its finite witness into the existential quantifier gives a $\Pi^0_2$ predicate. So the question whether the largest and the smallest invariant Gibbs means of $g$ agree is always $\Pi^0_2$. Theorems~\ref{thm:magnet}, \ref{thm:family} and~\ref{thm:one} show that both bounds are reached.
+\end{remark}
+
+\subsection{Private colours}
+
+Let $N\ni0$ be a finite stencil in $\Z^D$, $\cA$ and $K$ finite sets, and for every vertex $x$ let $w_x(\sigma,c)>0$ be a weight that depends on the \emph{visible} pattern $\sigma_{x+N}\in\cA^N$ and on a \emph{colour} $c\in K$, the same function at every $x$. Put $W_x(\sigma)=\sum_{c\in K}w_x(\sigma,c)$. The \emph{decorated} model has letters in $\cA\times K$ and Boltzmann weight $\prod_xw_x(\sigma,c_x)$; the \emph{visible} model has letters in $\cA$ and weight $\prod_xW_x(\sigma)$.
+
+\begin{lemma}[Private colours]\label{lem:private}
+The Gibbs states of the decorated model are exactly the measures obtained from a Gibbs state $\mu$ of the visible model by choosing, given $\sigma$, the colours independently with probabilities $w_x(\sigma,c)/W_x(\sigma)$. Invariant states correspond to invariant states.
+\end{lemma}
+\begin{proof}
+For a finite $\Lambda$ let $\Lambda^+=\{x:(x+N)\cap\Lambda\ne\emptyset\}\supset\Lambda$. Let $\mu'$ be a Gibbs state of the decorated model. Its conditional law of all letters in $\Lambda^+$ given the rest is proportional to the product of the factors that touch $\Lambda^+$; conditioning further on the visible letters in $\Lambda^+\setminus\Lambda$, the conditional law of $(\sigma_\Lambda,c_{\Lambda^+})$ given everything else is proportional to $\prod_{x\in\Lambda^+}w_x(\sigma,c_x)$, since the factors at $x\notin\Lambda^+$ depend neither on $\sigma_\Lambda$ nor on $c_{\Lambda^+}$. Summing over $c_{\Lambda^+}$: the conditional law of $\sigma_\Lambda$ given the visible letters outside $\Lambda$ and the colours outside $\Lambda^+$ is proportional to $\prod_{x\in\Lambda^+}W_x(\sigma)$, which does not involve the colours. So the visible marginal is a Gibbs state of the visible model. Dividing: given all visible letters and the colours outside $\Lambda^+$, the colours in $\Lambda^+$ are independent with probabilities $w_x/W_x$. Since $\Lambda$ is arbitrary, $\mu'$ is the described lift of its visible marginal.
+
+Conversely let $\mu$ be a Gibbs state of the visible model and $\mu'$ its lift. Given $\sigma$ outside $\Lambda$, the colours outside $\Lambda^+$ are functions of independent randomness and of visible letters outside $\Lambda$, so
+\[
+ \mu'\bigl(\sigma_\Lambda,c_{\Lambda^+}\bigm|\sigma_{\Lambda^c},c_{(\Lambda^+)^c}\bigr)=\mu(\sigma_\Lambda\mid\sigma_{\Lambda^c})\prod_{x\in\Lambda^+}\frac{w_x(\sigma,c_x)}{W_x(\sigma)}\ \propto\ \prod_{x\in\Lambda^+}w_x(\sigma,c_x),
+\]
+and conditioning on the colours in $\Lambda^+\setminus\Lambda$ gives the decorated conditional law in $\Lambda$. The lift commutes with translations.
+\end{proof}
+
+The lemma is about the index set of the variables and not about where they are stored: if the components of the colour $c_x$ are kept at sites within a bounded distance of $x$, by a rule that commutes with translations, the regrouped model has the same Gibbs states, because finite sets of variables correspond to finite sets of variables. We use this in Section~\ref{sec:nn}.
+
+We use the lemma at inverse temperature $\log2$ in the following form. A strictly positive rational table $\{T(\omega)\}_{\omega\in\Omega}$ on a finite set $\Omega$ can be written $T(\omega)=n(\omega)/D_T$ with positive integers $n(\omega)$ and $D_T$. Let $n_{\max}$ and $n_{\min}$ be the largest and the smallest numerator, choose an integer $L\ge1$ with $2^Ln_{\min}\ge n_{\max}$, and let the colour run over $\{1,\ldots,(2^L-1)n_{\max}\}$ with energy
+\begin{equation}\label{eq:compile}
+ e_T(\omega,c)=\begin{cases}0,&c\le2^Ln(\omega)-n_{\max},\\ L,&\text{otherwise.}\end{cases}
+\end{equation}
+The number of colours of energy $0$ lies between $0$ and $(2^L-1)n_{\max}$, and
+\begin{equation}\label{eq:compile-sum}
+ \sum_c2^{-e_T(\omega,c)}=2^Ln(\omega)-n_{\max}+\bigl(2^Ln_{\max}-2^Ln(\omega)\bigr)2^{-L}=(2^L-1)\,n(\omega)=(2^L-1)D_T\,T(\omega).
+\end{equation}
+So at inverse temperature $\log2$ a colour with the integer energy $e_T$ contributes the weight $T(\omega)$ up to a constant.
+
+\subsection{The computational lattice and the five providers}\label{sec:geometry}
+
+Both constructions compute on a lattice $\Z^\ell\times\Z^4\times\Z$ whose points we call \emph{vertices} and write $(u,P,\tau)$, with a \emph{logical} coordinate $u\in\Z^\ell$, a \emph{transverse} coordinate $P\in\Z^4$ and a \emph{time} $\tau\in\Z$. The \emph{logical dimension} $\ell$ is $2$ in Theorems~\ref{thm:magnet} and~\ref{thm:family} and $4$ in Theorem~\ref{thm:one}. The unit vectors of $\Z^\ell$ are $\be_1,\ldots,\be_\ell$ and those of $\Z^4$ are $\bff_1,\ldots,\bff_4$.
+
+\begin{definition}[Providers]\label{def:providers}
+Let $N_*=\{(0,0)\}\cup\{(\pm\be_a,0):1\le a\le\ell\}\cup\{(0,\pm\bff_b):1\le b\le4\}\subset\Z^\ell\times\Z^4$, a set of $2\ell+9$ elements, and let $c_0=0$ and $c_a=10\,\bff_a$ for $1\le a\le4$. For $0\le a\le4$ the \emph{parents of provider $a$} of a vertex $(u,P,\tau)$ are the $2\ell+9$ vertices $(u+d,\,P+c_a+n,\,\tau-1)$ with $(d,n)\in N_*$. The parent with $(d,n)=(0,0)$ is the \emph{centre} of the provider, those with $d=0\ne n$ are its \emph{transverse neighbours}, and those with $d=\pm\be_a$ are its \emph{logical neighbours}.
+\end{definition}
+
+A vertex has $5(2\ell+9)$ parents, and they are distinct: the parents of two different providers differ because $\|c_a-c_{a'}\|_1\ge10$ for $a\ne a'$ while $\|n-n'\|_1\le2$. In both constructions a vertex decides by a vote of its five providers, each of which compares what it reads at its centre with what it reads at the neighbours of the centre, and at least four must agree. One corrupted provider cannot change the outcome; two can. The next section bounds the set of vertices at which two can have been corrupted.

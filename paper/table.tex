@@ -1,0 +1,196 @@
+\section{One integer table at inverse temperature \texorpdfstring{$\log2$}{log 2}}\label{sec:table}
+
+This section realizes the vote histories of Section~\ref{sec:vote} as the invariant Gibbs states of a lattice model on $\Z^9$ with nonnegative integer energies, at the inverse temperature
+\[
+ \beta_0=\log2 .
+\]
+The certificates are not letters of the model. They are the phases of independent two-dimensional Ising models, one bundle of them at every vertex, and the model reads them through the spins. So every invariant law of certificate assignments, consistent or not, is realized by invariant Gibbs states (Proposition~\ref{prop:lift}), and no term of the energy depends on the certificates. The vote is carried by a second layer of letters, each drawn from a strictly positive kernel given earlier letters. The work of the section is to show that in every invariant Gibbs state this layer is a vote history. Throughout, $(B,Z,\mrk)$ is as in Section~\ref{sec:vote}, with $Z$ nonempty.
+
+\subsection{Sheets}
+
+A \emph{sheet} is a copy of $\Z^2$ carrying spins $\varsigma_{\bh}\in\{-1,1\}$ with the energy $J(1-\varsigma_{\bh}\varsigma_{\bh'})$ for every pair of nearest neighbours, where $J\ge1$ is an integer. At inverse temperature $\beta_0$ this is the square-lattice Ising model with coupling $J\log2$, which is above the critical coupling because $\sinh(2J\log2)=\frac12(4^J-4^{-J})\ge\frac{15}8>1$. We use two classical facts about it. First, it has exactly two extremal Gibbs measures $\mu^+_J$ and $\mu^-_J$, exchanged by the reversal of all spins, and every Gibbs measure is a mixture of the two (Aizenman \cite{aizenman}, Higuchi \cite{higuchi}; see also \cite{coquillevelenik}). Second, $\mu^\pm_J(\varsigma_0)=\pm m_J$ with
+\begin{equation}\label{eq:yang}
+ m_J^8=1-\sinh(2J\log2)^{-4}=1-\Bigl(\frac{2}{4^J-4^{-J}}\Bigr)^4
+\end{equation}
+\cite{yang}. So $m_J^8$ is a rational number, and it tends to $1$ as $J\to\infty$. A \emph{sheet family} is a countable set of sheets, each with its own integer $J\ge1$, without interaction between different sheets. The \emph{phase} of a sheet in a configuration is $+$ if the upper limit of the averages of its spins over the boxes $\{-n,\ldots,n\}^2$ is positive, and $-$ otherwise.
+
+\begin{lemma}[Sheets]\label{lem:sheets}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\mu$ be a Gibbs measure at $\beta_0$ of a sheet family; no invariance is assumed. Conditional on the phases of all sheets, the sheets are independent and a sheet with coupling $J$ and phase $\pm$ has the law $\mu^\pm_J$. Conversely, for every law of the phases, the measure so described is a Gibbs measure.
+\item Let the energy of a model be the sum of the energy of a sheet family and of an energy that does not involve the spins of the family. Then under every Gibbs measure of the model, conditional on all other variables, the law of the spins of the family is almost surely a Gibbs measure of the sheet family.
+\end{enumerate}
+\end{lemma}
+
+This is the statement of \cite[Lemma~2.1 and the paragraph after it]{dmonsets}, with the facts (I1) and (I2) of \cite[Section~2.4]{dmonsets}; it is used there in the same way. We give the proof.
+
+\begin{proof}
+(a) Let first $\mu$ be extremal, hence trivial on the tail $\sigma$-field \cite[Theorem~7.7(a)]{georgii}. Let $F_n$ increase to the set of all sheets and $\Lambda_n=\{-n,\ldots,n\}^2$. The conditional law of the spins in $F_n\times\Lambda_n$ given the rest is the product over the sheets $\iota\in F_n$ of the Ising conditional laws $\gamma^\iota_{\Lambda_n}$, because the sheets do not interact. Let $f_\iota$ be local functions of the sheets $\iota$ of a finite set $F$. For $n$ large, $\E_\mu[\prod_{\iota\in F}f_\iota\mid\text{spins outside }F_n\times\Lambda_n]=\prod_{\iota\in F}\gamma^\iota_{\Lambda_n}(f_\iota\mid\cdot)$, and by the reverse martingale theorem and tail triviality the left side converges almost surely to $\mu(\prod_\iota f_\iota)$. Applied to each single $\iota$ this gives $\gamma^\iota_{\Lambda_n}(f_\iota\mid\cdot)\to\mu(f_\iota)$. Hence $\mu(\prod_\iota f_\iota)=\prod_\iota\mu(f_\iota)$: the sheets are independent. The marginal of $\mu$ on a sheet is a Gibbs measure of that Ising model, so it is $a\mu^+_J+(1-a)\mu^-_J$. Under $\mu^\pm_J$, which are extremal, $\gamma_{\Lambda_n}(\varsigma_0\mid\cdot)$ converges almost surely to $\pm m_J$; under the marginal it converges to the constant $\mu(\varsigma_0)$; since $m_J\ne0$ this forces $a\in\{0,1\}$. So an extremal Gibbs measure is a product of measures $\mu^{\pm}_J$. The measures $\mu^\pm_J$ are invariant and extremal, hence ergodic under the translations of the sheet, so under such a product the averages of the spins of each sheet converge to $\pm m_J$ and the phases are almost surely the signs of the factors.
+
+In general, the conditional law of a Gibbs measure given its tail $\sigma$-field is almost surely an extremal Gibbs measure \cite[Propositions~7.22 and~7.25, Theorem~7.26]{georgii}. By the first part it is the product of the pure laws named by the phases, which are tail measurable. This conditional law is a function of the phases, so it is also the conditional law given the phases. The converse holds because a product of Gibbs measures of the sheets satisfies the conditional equations of the family, and mixtures of Gibbs measures are Gibbs measures.
+
+(b) For a finite set of spins of the family, the conditional law given all other spins of the family and all other variables is the conditional law of the sheet family alone, since the remaining energy does not involve them. Disintegrating over the other variables gives the conditional equations of the sheet family for the conditional law, for the countably many finite sets and cylinder events at once.
+\end{proof}
+
+\subsection{The kernel of one vote}\label{sec:kernel}
+
+Let $N'=\{(d,c_a+n):0\le a\le4,\ (d,n)\in N_*\}\subset\Z^2\times\Z^4$ be the set of the $65$ spatial offsets of the parents of a vertex. An \emph{output} is an element of
+\[
+ \mathcal O=\{0,1\}^{N'\times B}\times\{-1,1\}\times\{-1,1\} :
+\]
+a \emph{port} bit for every offset $\kappa\in N'$ and every tile $q\in B$, and two \emph{reports} $\rep,\rep'$. The port $(\kappa,q)$ of a vertex $w$ is addressed to the vertex $v$ of which $w$ is the parent with offset $\kappa$, and it says, with some error, whether the message of $w$ is the tile $q$. Since every pair of a parent and a child has its own ports, different comparisons never read the same bit.
+
+For a certificate $\xi\in\mathcal C$ and a \emph{parent row} $\eta\in\mathcal O^{N'}$, the output of the parent with offset $\kappa$ being $\eta_\kappa$, define a probability $K_\xi(\cdot\mid\eta)$ on $\mathcal O$ as follows. If $\xi$ is ordinary, let $b_\kappa$ be the port $(\kappa,q_\kappa)$ of $\eta_\kappa$, where $q_\kappa$ is the tile that $\xi$ requests from the parent with offset $\kappa$ (Definition~\ref{def:certificates}); let $A=1$ if at least four providers have $b_\kappa=1$ for all their $13$ offsets and $A=0$ otherwise; and let $D$ be the proposed tile of $\xi$ if $A=1$ and $D=\bot$ if $A=0$. If $\xi=\star$, let $A=0$ and $D=\bot$. Under $K_\xi(\cdot\mid\eta)$ the $65|B|$ ports and the two reports are independent; the port $(\kappa',q)$ is $1$ with probability $1-\gamma$ if $D=q$ and with probability $\gamma$ otherwise; and
+\begin{equation}\label{eq:report}
+ K_\xi(\rep=\pm1\mid\eta)=\tfrac12\bigl(1\pm g(\xi)(A-b_0)\bigr),\qquad K_\xi(\rep'=\pm1\mid\eta)=\tfrac12\bigl(1\pm g'(\xi)(A-b_0)\bigr).
+\end{equation}
+All these probabilities are rational and lie strictly between $0$ and $1$. The reports are never read by another vertex.
+
+Certificates are encoded in bits. Let $k$ be an integer with $2^k\ge|\mathcal C|$, fix an injection of $\mathcal C$ into $\{-1,1\}^k$, and let every word outside its image stand for the void certificate; we write $K_{\mathbf c}$ for $\mathbf c\in\{-1,1\}^k$ accordingly. (The bold letter distinguishes these words from the colours $c_x$ and the offsets $c_a$.) The model will not see the word $\mathbf c$ itself. It sees a \emph{reading} $r\in\{-1,1\}^k$ whose bits are independent given $\mathbf c$, the bit $r_i$ being equal to $\mathbf c_i$ with probability $\frac12(1+m_J^8)$. Let
+\[
+ \Gamma_J(\mathbf c,r)=\prod_{i=1}^k\tfrac12\bigl(1+m_J^8\,\mathbf c_ir_i\bigr)
+\]
+be this channel. It is an invertible matrix with rational entries, a tensor power of a two-by-two matrix, and its inverse tends to the identity as $J\to\infty$. Put
+\begin{equation}\label{eq:Q}
+ Q_r(o\mid\eta)=\sum_{\mathbf c\in\{-1,1\}^k}\Gamma_J^{-1}(r,\mathbf c)\,K_{\mathbf c}(o\mid\eta),\qquad\text{so that}\qquad\sum_r\Gamma_J(\mathbf c,r)\,Q_r(o\mid\eta)=K_{\mathbf c}(o\mid\eta).
+\end{equation}
+Since $\Gamma_J$ preserves constants, $\sum_oQ_r(o\mid\eta)=1$. Since the finite table $K$ is strictly positive and $\Gamma_J^{-1}\to1$, the table $Q$ is strictly positive for all large $J$. \emph{We fix $J$ as the least integer $J\ge1$ for which every entry of $Q$ is positive}; it is found by a terminating search with exact rational tests, for which we give no a priori bound. Thus a vertex that draws its output from $Q_r$, with a reading $r$ of its certificate, draws it from $K_{\mathbf c}$ on average over the reading. The table $Q$ is a joint law of the whole output, not a product of its marginals.
+
+\subsection{The model}
+
+A site of $\Z^9$ is $x=(v,\bh)$ with a vertex $v=(u,P,\tau)\in\Z^2\times\Z^4\times\Z$ and a \emph{sheet coordinate} $\bh\in\Z^2$, with unit vectors $\mathbf g_1,\mathbf g_2$.
+
+\begin{definition}[The vote model]\label{def:votemodel}
+The letter at a site $x$ consists of $8k$ \emph{program spins} $\varsigma^{i,j}_x\in\{-1,1\}$, $1\le i\le k$, $1\le j\le8$, an output $o_x\in\mathcal O$ and a colour $c_x$. The energy term at $x$ is
+\[
+ E_x=J\sum_{i,j}\sum_{b=1,2}\bigl(1-\varsigma^{i,j}_x\varsigma^{i,j}_{x+\mathbf g_b}\bigr)+e_Q\bigl((r_x,o_x,\eta_x),c_x\bigr),
+\]
+where $r_x\in\{-1,1\}^k$ is the \emph{reading} $r^i_x=\prod_{j=1}^8\varsigma^{i,j}_x$, $\eta_x$ is the row of the outputs at the $65$ sites $(u+d,P+c_a+n,\tau-1,\bh)$, and $e_Q$ is the colour energy \eqref{eq:compile} of the positive rational table $Q$ on the set of triples $(r,o,\eta)$. The energies are nonnegative integers, and the stencil has radius $11$.
+\end{definition}
+
+For each vertex $v$ and each pair $(i,j)$ the spins $\varsigma^{i,j}_{(v,\bh)}$, $\bh\in\Z^2$, form a sheet with coupling $J$; these \emph{program sheets} form a sheet family, and nothing else couples different vertices except the directed term $e_Q$, which reads outputs one time step earlier in the same slice $\bh$. The \emph{logical bits} of a vertex $v$ are the products $\xi^i_v=\prod_{j=1}^8(\text{phase of the sheet }(v,i,j))$, and the \emph{certificate of $v$} is the certificate $\xi_v$ encoded by the word $(\xi^i_v)_i$. The certificate field is a function of the configuration, measurable with respect to the tail, that commutes with translations. Eight sheets are used for one bit to make the reading channel rational: by \eqref{eq:yang}, under a product of pure phases the reading $r^i_x$ has mean $\xi^i_v\,m_J^8$.
+
+By \eqref{eq:compile-sum}, the sum of $2^{-e_Q}$ over the colour at $x$ is a constant times $Q_{r_x}(o_x\mid\eta_x)$. So after the colours are summed out (Lemma~\ref{lem:private}), the Boltzmann weight at $\beta_0$ is the weight of the sheets times $\prod_xQ_{r_x}(o_x\mid\eta_x)$: the outputs are a layer of letters drawn from a strictly positive kernel given the sheets and given outputs at earlier times. For such layers we use the following result of \cite{dmonsets}. We allow in addition \emph{spectator sheets}: further sheet families whose spins sit at the sites of $\Z^9$, are coupled only within their sheets, and enter no other term. The \emph{base} is the family of all sheets, program and spectator.
+
+\begin{proposition}[Directed layer]\label{prop:layer}
+For the vote model, with or without spectator sheets, at $\beta_0$, and with ``invariant'' meaning invariant under all translations of $\Z^9$, the time direction included:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item under every invariant Gibbs state, the marginal on the base is an invariant Gibbs measure of the base, and conditional on the whole base and on all outputs at times before $\tau$, the outputs at time $\tau$ are independent, $o_x$ having the law $Q_{r_x}(\cdot\mid\eta_x)$; equivalently, the conditional law of $o_x$ given the whole base, all outputs at earlier times and the other outputs at the same time is $Q_{r_x}(\cdot\mid\eta_x)$;
+\item conversely, an invariant measure on the base and the outputs with these two properties, completed by colours drawn independently with probabilities proportional to $2^{-e_Q}$, is an invariant Gibbs state.
+\end{enumerate}
+We call the second property in (a) the \emph{row property}. Its two forms are equivalent by the chain rule, because the law $Q_{r_x}(\cdot\mid\eta_x)$ does not involve the other outputs at the same time.
+\end{proposition}
+
+This is \cite[Proposition~5.1(a),(b)]{dmonsets}, stated there for a base interaction with finite energies, an output drawn at every site from a strictly positive kernel of base letters and of outputs at earlier times, and colours whose weights sum to a constant times the kernel. It is the argument of Goldstein, Kuik, Lebowitz and Maes \cite{gklm}, that is, of Proposition~\ref{prop:spacetime}, relative to a base. Since the passage from Gibbs states to votes rests on it, we give the proof.
+
+\begin{proof}
+\emph{Reduction.} By \eqref{eq:compile-sum} and Lemma~\ref{lem:private}, the invariant Gibbs states of the vote model at $\beta_0$ are the invariant Gibbs states of the \emph{visible} model, completed by colours as in (b). The visible model has as letters the spins of the base and the output at each site, and its interaction is the sum of $\beta_0$ times the energy of the sheets and of one term $f_x=-\log Q_{r_x}(o_x\mid\eta_x)$ per site, which is finite because $Q>0$; this holds up to an additive constant per site, which changes neither the Gibbs states nor the maximizers below. Write $\ent(\mu)$ for the entropy per site of an invariant measure: the limit, along cubes $\Lambda$, of $|\Lambda|^{-1}$ times the Shannon entropy, with natural logarithms, of the letters in $\Lambda$. Write $e^{\mathrm b}_0$ for the energy of the sheets at the origin, and
+\[
+ \mathsf F(\mu)=\ent(\mu)-\beta_0\,\mu(e^{\mathrm b}_0)-\mu(f_0),\qquad\mathsf F^{\mathrm b}(\nu)=\ent(\nu)-\beta_0\,\nu(e^{\mathrm b}_0)
+\]
+for invariant measures $\mu$ of the visible model and $\nu$ of the base. By the variational principle \cite[Theorem~15.39]{georgii}, applied to the two finite-range interactions with finite values, the invariant Gibbs states of the visible model are the maximizers of $\mathsf F$, and the invariant Gibbs measures of the base are the maximizers of $\mathsf F^{\mathrm b}$.
+
+\emph{The entropy of the layer.} Let $\mu$ be an invariant measure of the visible model and $\mu^{\mathrm b}$ its marginal on the base. Order $\Z^9$ lexicographically with time as the most significant coordinate; this order is invariant under translations. Write $o_{\prec x}$ for the outputs at the sites before $x$, and $\mathfrak B$ for the $\sigma$-field of the whole base. We claim
+\begin{equation}\label{eq:layer-entropy}
+ \ent(\mu)=\ent(\mu^{\mathrm b})+H_\mu\bigl(o_0\bigm|\mathfrak B,o_{\prec0}\bigr).
+\end{equation}
+For a cube $\Lambda$, the entropy of the letters in $\Lambda$ is the entropy of the base letters in $\Lambda$ plus $\sum_{x\in\Lambda}H(o_x\mid\text{base in }\Lambda,\,o_{\Lambda\cap\prec x})$. Each term is at least $H(o_x\mid\mathfrak B,o_{\prec x})$, which by invariance is the last term of \eqref{eq:layer-entropy}. For $r\ge1$ and $x$ at distance more than $r$ from the complement of $\Lambda$, the term is at most the conditional entropy $\chi_r$ of $o_x$ given the base letters and the earlier outputs, both within distance $r$ of $x$, which does not depend on $x$; the other sites of $\Lambda$ contribute at most $\log|\mathcal O|$ each. Dividing by $|\Lambda|$ and letting the cube grow gives the lower bound in \eqref{eq:layer-entropy} and the upper bound with $\chi_r$; and $\chi_r$ decreases, as $r\to\infty$, to the last term of \eqref{eq:layer-entropy}, by the martingale convergence of conditional probabilities of a variable with finitely many values.
+
+\emph{The deficit.} The reading $r_0$ and the parent row $\eta_0$ are measurable with respect to $\mathfrak B$ and $o_{\prec0}$, so
+\[
+ H_\mu\bigl(o_0\bigm|\mathfrak B,o_{\prec0}\bigr)-\mu(f_0)=-\mathsf D(\mu),\qquad\mathsf D(\mu)=\E_\mu\Bigl[D\bigl(\mu(o_0\in\cdot\mid\mathfrak B,o_{\prec0})\,\big\|\,Q_{r_0}(\cdot\mid\eta_0)\bigr)\Bigr]\ge0,
+\]
+with $D$ the relative entropy. With \eqref{eq:layer-entropy}, $\mathsf F(\mu)=\mathsf F^{\mathrm b}(\mu^{\mathrm b})-\mathsf D(\mu)$. Hence $\mathsf F(\mu)\le\max\mathsf F^{\mathrm b}$, with equality exactly when $\mu^{\mathrm b}$ is an invariant Gibbs measure of the base and $\mathsf D(\mu)=0$. The two maxima are equal. Indeed, by the variational principle they are the pressures of the two interactions. In a box, sum the Boltzmann weight of the visible model, which is the weight of the sheets times the factors $Q_{r_x}(o_x\mid\eta_x)$ counted in the box, over the outputs, one time layer after the other, starting from the latest. When the outputs of a layer are summed, the factors of all later layers have already disappeared; each factor of the layer sums to $1$ whatever its parent row; and an output whose own factor is not counted in the box contributes the factor $|\mathcal O|$. So the partition function of the visible model in the box is that of the base, with its terms counted by the same rule, times $|\mathcal O|$ to the number of such boundary sites, and the two pressures are equal. Hence the maximizers of $\mathsf F$ are exactly the invariant measures $\mu$ with $\mu^{\mathrm b}$ an invariant Gibbs measure of the base and $\mathsf D(\mu)=0$. No construction of a state is needed at this point.
+
+\emph{The row property.} $\mathsf D(\mu)=0$ means that the conditional law of $o_0$ given $\mathfrak B$ and $o_{\prec0}$ is $Q_{r_0}(\cdot\mid\eta_0)$, and by invariance the same at every site. Let $x_1\prec\cdots\prec x_n$ be sites at one time. The $\sigma$-field generated by $\mathfrak B$, the outputs at earlier times and $o_{x_1},\ldots,o_{x_{i-1}}$ is contained in that of $\mathfrak B$ and $o_{\prec x_i}$ and contains the reading and the parent row of $x_i$; by the tower property the conditional law of $o_{x_i}$ given it is $Q_{r_{x_i}}(\cdot\mid\eta_{x_i})$. Multiplying over $i$ gives the row property for finitely many sites, hence for all sites of one time. Conversely the row property, in its second form, gives the conditional law of $o_0$ given $\mathfrak B$, the outputs at earlier times and the other outputs at the same time; by the tower property the conditional law given $\mathfrak B$ and $o_{\prec0}$ is the same, so $\mathsf D(\mu)=0$. This proves (a) and (b).
+\end{proof}
+
+\subsection{Every invariant Gibbs state is a vote history}
+
+Proposition~\ref{prop:layer} describes the outputs given the spins. A vote history needs them given the certificates, that is, given the phases; and the outputs before a vertex might carry information about the spin fluctuations that the vertex is about to read. The next proposition shows that they do not. Let $\mathfrak T$ be the $\sigma$-field generated by the phases of all sheets of the base.
+
+\begin{proposition}[Causality given the phases]\label{prop:causal}
+Let $\mu$ be an invariant Gibbs state of the vote model at $\beta_0$, with or without spectator sheets, and fix a slice $\bh$. Conditional on $\mathfrak T$ and on the outputs of the slice at times before $\tau$, the outputs of the slice at time $\tau$ are independent, and the output at $x=(v,\bh)$ has the law $K_{\xi_v}(\cdot\mid\eta_x)$.
+\end{proposition}
+\begin{proof}
+Write $V=\Z^7$ for the set of vertices, and for $v\in V$ write $S_v=r_{(v,\bh)}$ and $O_v=o_{(v,\bh)}$. Write $\mathbf c_v=(\xi^i_v)_i\in\{-1,1\}^k$ for the word of logical bits of $v$; it encodes the certificate $\xi_v$, several words may encode the void certificate, and $K_{\mathbf c_v}=K_{\xi_v}$ in every case. The joint law of these fields and of the phases is invariant under the translations of $V$. Order $V$ lexicographically with time as the most significant coordinate, and write $O_{\prec v}$ for the outputs of the slice at the vertices before $v$.
+
+\emph{Two facts.} (i) Conditional on $\mathfrak T$ the readings $S_v$, $v\in V$, are independent and $S_v$ has the law $\Gamma_J(\mathbf c_v,\cdot)$. Indeed by Proposition~\ref{prop:layer}(a) and Lemma~\ref{lem:sheets}(a), conditional on $\mathfrak T$ all sheets are independent in their pure phases; the readings of one slice at different vertices and of different bits are products of spins of disjoint sets of sheets; and a product of eight independent signs with means $\pm m_J$ is a sign with mean the product of the means. (ii) For every $v$, the conditional law of $O_v$ given $\mathfrak T$, all readings $(S_w)_{w\in V}$ and $O_{\prec v}$ is $Q_{S_v}(\cdot\mid\eta_{(v,\bh)})$. Indeed by Proposition~\ref{prop:layer}(a) this is its conditional law given the whole base, all outputs at earlier times and the other outputs at the same time; the $\sigma$-field named here is smaller, since the phases and the readings are functions of the base, and it contains $S_v$ and the parent row.
+
+\emph{Entropy in two ways.} We write $H(\cdot\mid\cdot)$ for conditional Shannon entropy and $H(\pi)$ for the entropy of a probability vector $\pi$. Put $\mathsf m=H(\Gamma_J(\mathbf c,\cdot))$, which does not depend on $\mathbf c$, and $\mathsf q=\E\,H\bigl(Q_{S_v}(\cdot\mid\eta_{(v,\bh)})\bigr)$, which does not depend on $v$. Let $\Lambda\subset V$ be a cube. By (i) and then (ii),
+\begin{align}
+ H(S_\Lambda,O_\Lambda\mid\mathfrak T)&=H(S_\Lambda\mid\mathfrak T)+\sum_{v\in\Lambda}H\bigl(O_v\bigm|\mathfrak T,S_\Lambda,O_{\Lambda\cap\prec v}\bigr)\notag\\
+ &\ge|\Lambda|\,\mathsf m+\sum_{v\in\Lambda}H\bigl(O_v\bigm|\mathfrak T,(S_w)_{w\in V},O_{\prec v}\bigr)=|\Lambda|\,(\mathsf m+\mathsf q).\label{eq:ent-lower}
+\end{align}
+On the other hand expose the pairs $(S_v,O_v)$ in lexicographic order. Let $\mathsf L_v$ be the family of the pairs $(S_w,O_w)$, $w\prec v$, and for $r\ge1$ let $\mathsf L^r_v$ be the subfamily with $\|w-v\|_\infty\le r$. For the vertices $v$ of $\Lambda$ at distance more than $r$ from the complement of $\Lambda$,
+\[
+ H\bigl(S_v,O_v\bigm|\mathfrak T,(S,O)_{\Lambda\cap\prec v}\bigr)\le H\bigl(S_v,O_v\bigm|\mathfrak T,\mathsf L^r_v\bigr)=:\chi_r,
+\]
+which does not depend on $v$ by invariance, and the other vertices of $\Lambda$ contribute at most $\log(2^k|\mathcal O|)$ each. Dividing by $|\Lambda|$, letting the cube grow and comparing with \eqref{eq:ent-lower} gives $\mathsf m+\mathsf q\le\chi_r$ for every $r$. As $r\to\infty$, $\chi_r$ decreases to $H(S_v,O_v\mid\mathfrak T,\mathsf L_v)$, by the martingale convergence of conditional probabilities of a variable with finitely many values. Hence
+\begin{equation}\label{eq:ent-upper}
+ \mathsf m+\mathsf q\le H(S_v\mid\mathfrak T,\mathsf L_v)+H(O_v\mid\mathfrak T,\mathsf L_v,S_v).
+\end{equation}
+The $\sigma$-field generated by $\mathfrak T$, $\mathsf L_v$ and $S_v$ is contained in that of (ii) and contains $S_v$ and the parent row, so by (ii) and the tower property the last term of \eqref{eq:ent-upper} is $\mathsf q$. Therefore $H(S_v\mid\mathfrak T,\mathsf L_v)\ge\mathsf m=H(S_v\mid\mathfrak T)$. Conditioning on more cannot increase entropy, and the difference is the mean relative entropy of the conditional law of $S_v$ given $(\mathfrak T,\mathsf L_v)$ with respect to its conditional law given $\mathfrak T$. So the two conditional laws agree: \emph{given the phases, the reading at $v$ is independent of all earlier readings and outputs of the slice}, with law $\Gamma_J(\mathbf c_v,\cdot)$.
+
+\emph{Conclusion.} Averaging (ii) over $S_v$ and using \eqref{eq:Q}, the conditional law of $O_v$ given $\mathfrak T$ and $\mathsf L_v$ is $\sum_r\Gamma_J(\mathbf c_v,r)Q_r(\cdot\mid\eta_{(v,\bh)})=K_{\xi_v}(\cdot\mid\eta_{(v,\bh)})$. For vertices $v_1\prec\cdots\prec v_n$ at one time $\tau$, the $\sigma$-field generated by $\mathfrak T$, the outputs of the slice at times before $\tau$ and $O_{v_1},\ldots,O_{v_{i-1}}$ is contained in that of $(\mathfrak T,\mathsf L_{v_i})$ and contains $\xi_{v_i}$ and the parent row of $v_i$; so the conditional law of $O_{v_i}$ given it is again $K_{\xi_{v_i}}$. Multiplying over $i$ gives the statement.
+\end{proof}
+
+The argument makes no assumption on how the phases at different vertices are correlated, and it does not use independence between different slices.
+
+\begin{proposition}[From Gibbs states to vote histories]\label{prop:history}
+Let $\mu$ be an invariant Gibbs state of the vote model at $\beta_0$, with or without spectator sheets, and fix a slice $\bh$. On an extension of the probability space by independent uniform variables there are variables $D_v$ and $U_{v,w}$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the certificate field $\xi$ of $\mu$, the messages $D$, the variables $U$ and the environment $\mathfrak T$ form a vote history, and every event of $\mathfrak T$ that is mapped to itself by the translations of the logical coordinate is logically invariant;
+\item for every site $x=(v,\bh)$ and every event $G\in\mathfrak T$,
+\[
+ \mu(\one_G\rep_x)=\E\bigl[\one_G\,g(\xi_v)(A_v-b_0)\bigr],\qquad\mu(\one_G\rep'_x)=\E\bigl[\one_G\,g'(\xi_v)(A_v-b_0)\bigr].
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For a vertex $v$ at time $\tau$ and a parent $w$ of $v$ with offset $\kappa$, let $b_{v,w}$ be the port $(\kappa,q_{v,w})$ of the output at $(w,\bh)$, when $\xi_v$ is an ordinary certificate, and define $A_v$ and $D_v$ from these bits and the certificate $\xi_v$ as in the definition of $K$; this is \textup{(V1)} with $b_{v,w}$ given. Let $W_{v,w}$ be independent uniform variables, independent of everything else, and put
+\[
+ U_{v,w}=\begin{cases}(1-\gamma)W_{v,w}&\text{if }D_w=q_{v,w},\ b_{v,w}=1,\\ 1-\gamma+\gamma W_{v,w}&\text{if }D_w=q_{v,w},\ b_{v,w}=0,\\ \gamma W_{v,w}&\text{if }D_w\ne q_{v,w},\ b_{v,w}=1,\\ \gamma+(1-\gamma)W_{v,w}&\text{if }D_w\ne q_{v,w},\ b_{v,w}=0.\end{cases}
+\]
+Then $b_{v,w}=\one\{U_{v,w}\le\gamma+(1-2\gamma)\one\{D_w=q_{v,w}\}\}$ almost surely, which is \textup{(V1)}. For a vertex $v$ with the void certificate, which requests nothing, put $U_{v,w}=W_{v,w}$.
+
+For \textup{(V2)} fix $\tau$ and let $\mathfrak K$ be generated by $\mathfrak T$, the outputs of the slice at times at most $\tau-2$ and the $W_{v',w'}$ with $v'$ at times at most $\tau-1$. The messages at time $\tau-1$ are functions of the certificates and of the ports at time $\tau-2$, so they are measurable with respect to $\mathfrak K$. By Proposition~\ref{prop:causal}, conditional on $\mathfrak K$ the ports of the vertices $w$ at time $\tau-1$ are independent, the port $(\kappa,q)$ of $w$ being $1$ with probability $\gamma+(1-2\gamma)\one\{D_w=q\}$. The bits $b_{v,w}$ with $v$ at time $\tau$ are distinct ports among these, selected by the certificates, which are measurable with respect to $\mathfrak K$. So given $\mathfrak K$ they are independent Bernoulli variables with these parameters, and by the choice of the four intervals the $U_{v,w}$ with $v$ at time $\tau$ are, given $\mathfrak K$, independent and uniform. All $D_{v'}$ and $U_{v',w'}$ with $v'$ at times before $\tau$ are measurable with respect to $\mathfrak K$. This is \textup{(V2)}. The construction commutes with the translations of $V$, so \textup{(V3)} holds and the statement on logically invariant events follows.
+
+(b) By Proposition~\ref{prop:causal} and \eqref{eq:report}, the conditional mean of $\rep_x$ given $\mathfrak T$ and the outputs of the slice at earlier times is $g(\xi_v)(A_v-b_0)$, and $G$ belongs to $\mathfrak T$.
+\end{proof}
+
+\subsection{Honest Gibbs states}
+
+\begin{proposition}[Lifts]\label{prop:lift}
+Consider the vote model, with or without spectator sheets, at $\beta_0$, and let $\varrho$ be a probability law on the assignments of a phase to every sheet of the base that is invariant under the translations of $\Z^9$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is an invariant Gibbs state $\mu$ under which the phases have the law $\varrho$.
+\item Suppose that $\varrho$-almost surely the certificates are honest: there is $y\in Z$ such that every vertex $(u,P,\tau)$ holds the honest certificate of $y$ with some enable bits. Then $\mu$ can be chosen so that, at every site $x=(v,\bh)$, almost surely
+\[
+ \E_\mu[\rep_x\mid\mathfrak T]=c_*\,g(\xi_v),\qquad\E_\mu[\rep'_x\mid\mathfrak T]=c_*\,g'(\xi_v).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Construction.} Draw an assignment $\mathbf e$ of phases with law $\varrho$ and, given $\mathbf e$, the spins of all sheets independently from the pure laws named by $\mathbf e$. By Lemma~\ref{lem:sheets}(a) this is an invariant Gibbs measure of the base whose phases are almost surely $\mathbf e$. Give the sites at negative times independent uniformly distributed outputs. At time $0$, in case (b), let the two reports be fair signs and let the port $(\kappa,q)$ at $(v,\bh)$ be $1$ with probability $1-\gamma$ if $q$ is the proposed tile of $\xi_v$ and with probability $\gamma$ otherwise, all independently; in case (a) take uniform outputs. At the times $1,2,\ldots$ in turn, draw the outputs $o_x$ independently from $Q_{r_x}(\cdot\mid\eta_x)$. Let $\mu_0$ be the joint law of $(\mathbf e,\text{spins},\text{outputs})$, let $\mu_0^n$ be its image under the translation that moves time $n$ to time $0$, and let $\mu$ be a weak limit point of the averages $\frac1N\sum_{n=1}^N\mu_0^n$.
+
+\emph{The limit is a Gibbs state.} The law $\mu_0$ is invariant under the translations of space, because $\varrho$ is and the construction commutes with them; so $\mu$ is invariant under all translations. The joint law of $(\mathbf e,\text{spins})$ is the same under every $\mu_0^n$, hence under $\mu$: the base marginal of $\mu$ is the Gibbs measure above, with phases $\mathbf e$ of law $\varrho$. Let $f$ be a function of finitely many coordinates of $\mathbf e$, of spins, of outputs at times before the time of a site $x$ and of outputs at other sites at the time of $x$. Under $\mu_0^n$, for all but a bounded number of $n$, these times are positive and $\E[f\cdot(\one\{o_x=o\}-Q_{r_x}(o\mid\eta_x))]=0$. All functions here are continuous, so the identity holds under $\mu$. The functions $f$ of this kind generate the $\sigma$-field of the whole base, the outputs at earlier times and the other outputs at the time of $x$, and they are closed under products; so by a monotone class argument the conditional law of $o_x$ given this $\sigma$-field is $Q_{r_x}(\cdot\mid\eta_x)$, which is the row property in its second form. Thus $\mu$ has the two properties of Proposition~\ref{prop:layer}(b), and with colours added it is an invariant Gibbs state. This proves (a).
+
+\emph{The reports in case \textup{(b)}.} Fix a slice $\bh$ and work under $\mu_0$. Conditional on $\mathbf e$, the readings of the slice at all vertices are independent with laws $\Gamma_J(\mathbf c_v,\cdot)$, and they are independent of the outputs at time $0$ and of the randomness used to draw the later outputs. The outputs of the slice at a time $\tau\ge1$ are functions of its outputs at time $0$, of its readings at the times $1,\ldots,\tau$ and of that randomness. So, given $\mathbf e$ and the outputs of the slice at times in $[0,\tau)$, the readings at time $\tau$ still have their laws $\Gamma_J(\mathbf c_v,\cdot)$, and by \eqref{eq:Q} the outputs of the slice at time $\tau$ are independent with laws $K_{\xi_v}(\cdot\mid\eta_x)$. Represent the ports by uniform variables as in the proof of Proposition~\ref{prop:history}, with the messages $D_w=y(u)$ at time $0$, to which the ports at time $0$ correspond. By Lemma~\ref{lem:honest} the vote of a vertex $v$ at time $\tau\ge1$ is $A_v=\bar A^{\tau}_v$, a function of uniforms that are independent of $\mathbf e$. With \eqref{eq:report}, for every function $f$ of finitely many coordinates of $\mathbf e$,
+\[
+ \E_{\mu_0}\bigl[f(\mathbf e)\rep_{(v,\bh)}\bigr]=\E_\varrho\bigl[f(\mathbf e)\,g(\xi_v)\bigr]\bigl(\E\bar A^\tau_v-b_0\bigr)\qquad(v\text{ at time }\tau\ge1).
+\]
+By Lemma~\ref{lem:upper}(c), $\E\bar A^\tau_v\to\bar u$ as $\tau\to\infty$. Averaging over the translates and passing to the limit, $\E_\mu[f(\mathbf e)\rep_x]=c_*\,\E_\varrho[f(\mathbf e)g(\xi_v)]$ at every site $x$. Under $\mu$ the assignment $\mathbf e$ is almost surely the field of phases, which generates $\mathfrak T$. The same computation applies to $\rep'$.
+\end{proof}
+
+\begin{theorem}[The largest reward]\label{thm:reward}
+For every nonempty nearest-neighbour subshift of finite type $Z\subset B^{\Z^2}$ with marker $\mrk$, the vote model of Definition~\ref{def:votemodel} is a model on $\Z^9$ with nonnegative integer energies such that, at inverse temperature $\log2$, the largest mean of the one-site sign $\rep$ over invariant Gibbs states is
+\[
+ \max_\mu\mu(\rep)=c_*\,\vartheta_Z,
+\]
+and the smallest is $-b_0$. Both are attained. Here $c_*=\bar u-\frac1{64}$ is a computable real in $[\frac{62}{64},\frac{63}{64}]$ that does not depend on $(B,Z,\mrk)$, and $\vartheta_Z$ is the largest density of marker tiles \eqref{eq:theta}.
+\end{theorem}
+\begin{proof}
+Let $\mu$ be an invariant Gibbs state. By Proposition~\ref{prop:history}, with $G$ the sure event, which is logically invariant, and Theorem~\ref{thm:debit}(a),(c), $-b_0\le\mu(\rep_x)\le c_*\vartheta_Z$. For the upper value let $\nu$ attain the maximum in \eqref{eq:theta}, draw $y$ from $\nu$, let every vertex $(u,P,\tau)$ hold the honest certificate of $y$ with enable bits $1$, and assign phases to the sheets so that the logical bits encode these certificates: for each bit, seven sheets in the phase $+$ and the eighth in the phase equal to the bit. This law $\varrho$ of phases is invariant, and Proposition~\ref{prop:lift}(b) gives $\mu(\rep_x)=c_*\,\nu(\mrk(y(0))=1)=c_*\vartheta_Z$. For the lower value let every vertex hold the void certificate; in the Gibbs state of Proposition~\ref{prop:lift}(a), by Proposition~\ref{prop:history}(b), $\mu(\rep_x)=\E[g(\star)(0-b_0)]=-b_0$. The bounds on $c_*$ are in Lemma~\ref{lem:upper}.
+\end{proof}
+
+So the largest reward is the largest marker density of the tile set times one computable constant, without an error term and without a limit of large penalties. The energies of the model are integers, but they are not exhibited: $J$ and the height $L$ of the colour energies are found by terminating searches, with no a priori bound, and depend on the table $Q$, hence on the tile set.

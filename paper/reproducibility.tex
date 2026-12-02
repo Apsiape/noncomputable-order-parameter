@@ -1,0 +1,33 @@
+\section{Reproducibility}\label{app:reproduce}
+
+The numerical input of the paper that is not checked by hand in the text is the set of inequalities of Proposition~\ref{prop:noise} and Table~\ref{tab:numbers}. They are checked by the program \texttt{check\_thresholds.py} in the directory \texttt{programs}, which uses only the standard library of Python~3. The same program repeats the finite arithmetic of Sections~\ref{sec:common}, \ref{sec:vote}--\ref{sec:magnet} and~\ref{sec:nn}, which the text also verifies by hand. All comparisons are between exact rational numbers; nothing is floating point except the decimal figures printed for orientation. From that directory run
+\begin{verbatim}
+python check_thresholds.py
+\end{verbatim}
+(use \texttt{python3} where that is the name of the Python~3 interpreter). It finishes in a few seconds and ends with
+\begin{verbatim}
+PASS: all checks (15228 comparisons)
+\end{verbatim}
+A failed comparison prints \texttt{FAIL} with its description and gives exit status~$1$.
+
+The program checks, for the logical dimensions $\ell=2,3,4$:
+\begin{itemize}
+\item the elementary inequalities behind Lemma~\ref{lem:volume}, namely $(2r+1)^{\ell+1}(22r+1)^4\le C_\ell(r+1)^n$ and $(r+1)^n\le n!\binom{r+n}{n}$ for $r<400$, and the coefficient form of the series identity $\sum_r\binom{r+n}{n}y^r=(1-y)^{-(n+1)}$; these are proved for all $r$ in the text, and the finite check is a guard against misprints;
+\item at $\eps=10^{-30}$ and $y\in\{\frac{93}{100},\frac{94}{100},\frac{95}{100}\}$: $\lambda<1$, $\kappa\le\frac1{100}$ and $\eps+\eps Z\lambda/(1-\lambda)\le10^{-9}$, with $Z=C_\ell\,n!/(1-y)^n$, $\lambda=\eps Zy^{-100}$ and $\kappa=\eps Zy^{-150}$;
+\item the nine entries of Table~\ref{tab:numbers}, as exact upper bounds;
+\item that the three quantities decrease when $\eps$ is lowered, on sample values; the general statement is immediate from the formulas.
+\end{itemize}
+It also checks:
+\begin{itemize}
+\item for the vote of Section~\ref{sec:vote}: the flag rate $1-(1-2\gamma)^{65}\le10^{-30}$ at $\gamma=10^{-33}$, the inequalities $p<b_0$, $\frac{62}{64}\le c_*\le\frac{63}{64}$ and $\frac14c_*\ge b_0$, and that the report probabilities lie strictly between $0$ and $1$;
+\item for the Ising sheets: that the coupling $J\log2$ is above the critical one and the value of $m_J^8$ in \eqref{eq:yang} for $J\le7$, the value $m_*^8=46529/50625$, the bounds $\frac{15}{16}<C<1$, and the inverse of the reading channel of one bit;
+\item the sum \eqref{eq:compile-sum} of the colour weights, on a range of numerators;
+\item the inequalities on $\pay$ and $q$ in the proof of Proposition~\ref{prop:signed-levels};
+\item the values and logarithmic derivatives at $z=\frac12$ in the proof of Lemma~\ref{lem:thermal};
+\item for Lemma~\ref{lem:address}: that $4^n$ consecutive sites contain one site of level $n$, for $n\le3$, and that every $16$ consecutive sites determine the address modulo $4$, on a range of integer addresses and windows, with either value at the exceptional site;
+\item the algebra of the copy channel in the proof of Proposition~\ref{prop:nn}, for alphabets of $2$ to $6$ letters.
+\end{itemize}
+
+The program checks finite arithmetic only. It does not verify the contour construction, the probability estimates, the debit bound, the entropy argument, the comparison argument, the simulation theorems or any statement about Gibbs states; these rest on the proofs in the text and on the cited results. No tile set is computed and no energy table is generated.
+
+The source builds with pdf\LaTeX{}, without a bibliography processor or shell escape; all figures are generated within the source.

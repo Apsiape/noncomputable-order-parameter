@@ -1,0 +1,38 @@
+\section{Imported results}\label{app:imports}
+
+Every result used in a proof without a full proof here is listed with its locator, where it is used, whether its proof is printed in the source for the case we use, and whether the source was read for this paper, by us or in one of the checks described in ``How this work was done''. The results of our own earlier papers are used as follows. From \cite{dmforgetting}: its contour lemma is reproved in the present geometry (Lemma~\ref{lem:contour}), and its two general counting lemmas are used as stated. From \cite{dmonsets}: its lemma on non-interacting sheets is reproved (Lemma~\ref{lem:sheets}), its entropy identity for directed layers is proved again in the form used (Proposition~\ref{prop:layer}), and its routing device is the idea of Proposition~\ref{prop:nn}, which is proved here.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.07\textwidth}@{}}
+\toprule
+Result & Source and locator & Used in & Proof printed for the case used & Source read \\
+\midrule
+\endhead
+Trivial extension of an effectively closed subshift on $\Z$ to $\Z^2$ is sofic & Durand, Romashchenko and Shen \cite[Section~8, Theorem~10 and its proof, in the numbering of arXiv:0910.2415v7]{drs}; Aubrun and Sablik \cite[Theorems~3.1 and~3.5, with Sections~3.1, 3.6, 3.7]{aubrun} & Theorem~\ref{thm:sofic}(ii); Theorems~\ref{thm:magnet}, \ref{thm:family} & yes & yes \\
+The same from $\Z^2$ to $\Z^4$ & Barbieri \cite[Theorem~4.2, proof on pp.~17--19]{barbieri}, with base group $\Z^2$ and two auxiliary copies of $\Z$ & Theorem~\ref{thm:sofic}(i); Theorem~\ref{thm:one}; Remark~\ref{rem:family-scope} & yes & yes \\
+The same statement & Hochman \cite[Theorem~1.4 and the sentence after it]{hochman} & quoted in Section~\ref{sec:sofic} & no for base dimension $2$: Section~5.1 prints the one-dimensional case & yes \\
+The same from $\Z^2$ to $\Z^3$ & \cite[Theorem~3.1]{aubrun}; \cite[paragraph after the proof of Theorem~10]{drs} & Remark~\ref{rem:eight} only (conditional) & no; stated, not used in a theorem & yes \\
+A deterministic tiling over a one-dimensional effective constraint & Guillon and Zinoviadis \cite[Lemma~7 and the appendix, arXiv version~1]{gz} & limit~\ref{lim:dim} of the introduction only & no; a sketch; not used in a theorem & yes \\
+Counting flag positions; walk ordering & \cite[Lemmas~2.3B and~2.3C]{dmforgetting} & Proposition~\ref{prop:noise} & yes; general graphs & yes \\
+Contour from five balanced charges & \cite[Lemma~2.3 and Section~14]{dmforgetting} & Lemma~\ref{lem:contour} & reproved here & yes \\
+Gibbs measures of non-interacting sheets; spectators & \cite[Lemma~2.1 and the paragraph after it]{dmonsets} & Lemma~\ref{lem:sheets} & reproved here & yes \\
+Entropy identity for a layer of letters drawn from a positive kernel over a base & \cite[Proposition~5.1(a),(b)]{dmonsets} & Proposition~\ref{prop:layer}; through it Propositions~\ref{prop:causal}, \ref{prop:history}, \ref{prop:lift} & proved here in the form used & yes \\
+All Gibbs measures of the square Ising model at zero field are mixtures of the plus and minus measures & Aizenman \cite[Theorem~1]{aizenman}; Higuchi \cite{higuchi}; Coquille and Velenik \cite[Corollary~1.1, proved in Section~3.3]{coquillevelenik} & Lemma~\ref{lem:sheets} & yes; classical & yes \\
+Spontaneous magnetization of the square Ising model & Yang \cite{yang} & \eqref{eq:yang}; Sections~\ref{sec:table}, \ref{sec:magnet} & yes; classical & no \\
+Extremal Gibbs measures are the tail-trivial ones; the conditional law given the tail is extremal & \cite[Theorem~7.7(a), Propositions~7.22 and~7.25, Theorem~7.26 and its proof]{georgii} & Lemma~\ref{lem:sheets} & textbook & yes \\
+Invariant Gibbs states are the equilibrium states (variational principle) & \cite[Theorem~15.39]{georgii} & Propositions~\ref{prop:slopes}, \ref{prop:spacetime}, \ref{prop:layer} & textbook & yes \\
+Almost every ergodic component of an invariant Gibbs state is an invariant Gibbs state & \cite[Theorem~14.17]{georgii} & Theorem~\ref{thm:magnet-full}(b); Proposition~\ref{prop:signed-levels} & textbook & yes \\
+Stationary laws of positive-rate automata and space-time Gibbs states & \cite[equations~(1.6)--(1.8) and Section~2]{gklm}, written for two letters & Proposition~\ref{prop:spacetime} & proved here for a finite alphabet & yes \\
+Computability of the pressure, uniformly & \cite[Section~3.3, Proposition~14 and the end of its proof]{gst} & Remark~\ref{rem:ceiling}; membership in Corollaries~\ref{cor:latent}, \ref{cor:nn} & yes & yes \\
+Entropy per site: affinity and upper semicontinuity; the conditional-entropy formula & \cite[Proposition~15.14]{georgii}; the formula is proved where it is used & Propositions~\ref{prop:slopes}, \ref{prop:spacetime}, \ref{prop:layer}, \ref{prop:causal} & textbook & yes \\
+The product of an ergodic system with an independent field of independent identically distributed variables is ergodic & standard & Proposition~\ref{prop:signed-levels}; Theorem~\ref{thm:heat}(a); Proposition~\ref{prop:nn} & textbook & no \\
+The indices of total computable functions form a $\Pi^0_2$-complete set & standard & Theorem~\ref{thm:family} & textbook & no \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+For Theorem~\ref{thm:sofic}(i), use Barbieri's Theorem~4.2 with base group $\Z^d$ and two auxiliary copies of $\Z$. Its sofic shift has projective subdynamics $W$ and is fixed by every shift in the auxiliary directions, so it consists exactly of the trivial extensions of $W$. Standard higher-block recoding gives a nearest-neighbour cover and a letter map. Hochman's Theorem~1.4 and the sentence following it state this conclusion for $\Z^d$. Hochman prints the one-dimensional proof in his Section~5.1 and omits the higher-dimensional modifications.
+
+In the last column, ``yes'' means that the statement and the proof for the case used were read at the source and the bibliographic data verified, by us or in one of the checks; ``no'' means that the statement is standard and only the bibliographic data, where there are any, were verified. For Yang's formula, the statement and its normalization were verified in Baxter's account of the calculation \cite{baxter}.
+
+The proof chains of Theorems~\ref{thm:magnet}, \ref{thm:family}, \ref{thm:transfer} and~\ref{thm:one} use only rows marked ``yes'', ``classical'', ``textbook'' or proved here. Theorem~\ref{thm:magnet} needs, of the simulation theorems, only the case from one dimension to two; for Theorem~\ref{thm:one} the weaker hypothesis of Remark~\ref{rem:slices} suffices. The uniform version of the simulation theorem, Proposition~\ref{prop:uniform}, is proved here from the existence statement. In \cite{dmforgetting} the contour lemma is stated for a different stencil, with the constant $16$ in place of $50$; only its method is used, and the proof of Lemma~\ref{lem:contour} is complete in itself. The paper \cite{drs} is the journal article with arXiv number 0910.2415; Theorem~10 in Section~8 of its arXiv version~7 is the statement used, for a subshift given by an enumeration of forbidden words, with the exact image constant in the added direction. The entropy identity of \cite{dmonsets} is stated there for kernels realized by colours at every temperature of an interval; its proof works at each inverse temperature separately, and Proposition~\ref{prop:layer} proves it at the single inverse temperature $\log2$, where the realization is \eqref{eq:compile}.

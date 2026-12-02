@@ -1,0 +1,119 @@
+\section{The channel automaton and the model with energies \texorpdfstring{$0$}{0} and \texorpdfstring{$1$}{1}}\label{sec:model}
+
+Sections~\ref{sec:model}--\ref{sec:family} prove Theorems~\ref{thm:family}, \ref{thm:transfer} and~\ref{thm:one}. They use Sections~\ref{sec:common} and~\ref{sec:noise} and nothing from Sections~\ref{sec:vote}--\ref{sec:magnet}. Here the computation is done by a noisy cellular automaton on the computational lattice of Section~\ref{sec:geometry}, and the lattice model is its space-time model.
+
+Throughout, $\ell\ge2$ is the logical dimension; it is $4$ in Theorem~\ref{thm:one}, $2$ in Theorem~\ref{thm:family}, and $3$ in the conditional variant of Remark~\ref{rem:eight}. Sites of the automaton are pairs $v=(u,P)$ with a logical coordinate $u\in\Z^\ell$ and a transverse coordinate $P\in\Z^4$; a vertex is a site together with a time. A \emph{line} is a set $\{u+n\be_2:n\in\Z\}$ of logical sites.
+
+\subsection{Tiles and tokens}
+
+Let $B$ be a finite set of \emph{tiles} and let $Z\subset B^{\Z^\ell}$ be a nearest-neighbour subshift of finite type: for each direction $\pm\be_a$ a set of allowed ordered pairs of tiles is given, and $Z$ consists of the configurations all of whose neighbouring pairs are allowed. We say that $t'$ \emph{matches} $t$ in direction $\pm\be_a$ if the pair with $t$ at a site and $t'$ at its neighbour in that direction is allowed. Let $\perm:B\to\{0,1\}$ be a function, the \emph{permission bit}. Put $B_0=B\sqcup\{0\}$ and
+\[
+ \cA=B_0\times\{0,+,-\},\qquad M=|\cA| .
+\]
+A letter is a pair (tile, token); $0$ is \emph{blank} in either component, and the all-blank letter and the all-blank configuration are written $\blank$. A configuration is $x\in\cA^{\Z^\ell\times\Z^4}$, with tile $x^{\til}_v$ and token $x^{\tok}_v$ at $v$. The \emph{flat order} on $B_0$ and on $\{0,+,-\}$ puts $0$ below every other element and leaves distinct nonzero elements incomparable. We order $\cA$ by the product of the two flat orders and configurations sitewise:
+\[
+ x\le x'\quad\Longleftrightarrow\quad x^{\til}_v\in\{0,x'^{\til}_v\}\ \text{and}\ x^{\tok}_v\in\{0,x'^{\tok}_v\}\ \text{for all }v .
+\]
+
+\subsection{The checker and the five providers}
+
+\begin{definition}[Checker]\label{def:checker}
+For a configuration $x$ and a site $v=(u,P)$:
+\begin{itemize}
+\item $H^{\til}(x)(v)=t$ if $x^{\til}_v=t\ne0$, the eight transverse neighbours $(u,P\pm\bff_b)$ carry the tile $t$, and each of the $2\ell$ logical neighbours $(u\pm\be_a,P)$ carries a nonblank tile that matches $t$ in its direction. Otherwise $H^{\til}(x)(v)=0$.
+\item $H^{\tok}(x)(v)=s\in\{+,-\}$ if $H^{\til}(x)(v)=t\ne0$ with $\perm(t)=1$, the token at $v$ is $s$, the eight transverse neighbours carry the token $s$, and the two line neighbours $(u\pm\be_2,P)$ carry the token $s$. Otherwise $H^{\tok}(x)(v)=0$.
+\end{itemize}
+The checker reads $x$ on $v+N_*$, where $N_*=\{(0,0)\}\cup\{(\pm\be_a,0):1\le a\le\ell\}\cup\{(0,\pm\bff_b):1\le b\le4\}$.
+\end{definition}
+
+So a tile passes the check if it is surrounded transversally by copies of itself and logically by tiles that fit, and a token passes if in addition its tile is permitted and the token is repeated transversally and along its line. The checker never creates or changes a letter.
+
+\begin{definition}[Channel automaton]\label{def:rule}
+Let $c_0=0$ and $c_a=10\,\bff_a$ for $1\le a\le4$. The \emph{provider} $a$ of a site $(u,P)$ is the checker applied at $(u,P+c_a)$. The rule $G$ is
+\[
+ G^{\til}(x)(u,P)=\begin{cases}t,&\text{if at least four of the five values }H^{\til}(x)(u,P+c_a)\text{ equal }t\ne0,\\ 0,&\text{otherwise,}\end{cases}
+\]
+and $G^{\tok}$ is defined in the same way from the five values $H^{\tok}(x)(u,P+c_a)$. The two components are decided separately: the four providers must return the same nonblank tile, respectively the same nonzero token. Two different values cannot both be returned by four of five providers. The sites read by provider $a$ of $(u,P)$ are $(u+d,P+c_a+n)$, $(d,n)\in N_*$; we call them the \emph{parents of provider $a$}. Figure~\ref{fig:quorum} shows one update.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,x=0.36cm,y=0.36cm]
+% five providers in a two-dimensional section of the transverse lattice
+\foreach \cx/\cy/\name in {0/0/0,10/0/1,0/10/2}{
+  \fill[blue!18] (\cx-0.5,\cy-0.5) rectangle (\cx+0.5,\cy+0.5);
+  \foreach \dx/\dy in {1/0,-1/0,0/1,0/-1}{\fill[blue!8] (\cx+\dx-0.5,\cy+\dy-0.5) rectangle (\cx+\dx+0.5,\cy+\dy+0.5);
+     \draw[blue!55!black] (\cx+\dx-0.5,\cy+\dy-0.5) rectangle (\cx+\dx+0.5,\cy+\dy+0.5);}
+  \draw[blue!55!black,thick] (\cx-0.5,\cy-0.5) rectangle (\cx+0.5,\cy+0.5);
+}
+\node[anchor=north] at (0,-1.7) {provider $0$ at $P$};
+\node[anchor=north] at (10,-1.7) {provider $1$ at $P+10\bff_1$};
+\node[anchor=south] at (0,11.7) {provider $2$ at $P+10\bff_2$};
+\node[align=left,anchor=west] at (2.2,9.6) {providers $3$, $4$ at $P+10\bff_3$,\\$P+10\bff_4$ (two further\\transverse directions)};
+\draw[<->,gray] (1.7,0)--(8.3,0); \node[gray,anchor=south] at (5,0) {$10$};
+\node[align=left,anchor=west] at (2.0,4.6) {each provider checks its\\centre against its $8$ transverse\\and $2\ell$ logical neighbours};
+% flow
+\node[draw,rounded corners=2pt,align=center,inner sep=4pt] (q) at (29.5,9.6) {four of five providers return\\the same nonblank value?};
+\node[draw,rounded corners=2pt,align=center,inner sep=4pt] (y) at (24.6,4.8) {keep that value};
+\node[draw,rounded corners=2pt,align=center,inner sep=4pt] (n) at (34.4,4.8) {write blank};
+\node[draw,rounded corners=2pt,align=center,inner sep=4pt,draw=orange!70!black] (z) at (29.5,0.2) {with probability $\eps$ replace the whole\\letter by a uniformly random one};
+\draw[->] (q)--node[left]{yes}(y); \draw[->] (q)--node[right]{no}(n);
+\draw[->] (y)--(z); \draw[->] (n)--(z);
+\draw[->,gray] (16.5,9.6)--(q);
+\end{tikzpicture}
+\caption{One update at a site $(u,P)$, separately for the tile and for the token. The five providers are copies of the checker at transverse offsets $0$ and $10\bff_1,\ldots,10\bff_4$, read one time step earlier. When all five providers agree, corrupting one of them does not change the output; erasing a correct letter needs faults in two providers.}
+\label{fig:quorum}
+\end{figure}
+
+\subsection{Noise}
+
+Fix $0<\eps<1$. The \emph{innovations} are independent variables $(\eta_\tau(v),\zeta_\tau(v))$, one pair for each site $v$ and time $\tau\in\Z$: the \emph{flag} $\eta_\tau(v)$ is Bernoulli with parameter $\eps$ and $\zeta_\tau(v)$ is uniform on $\cA$, independent of the flag. A \emph{trajectory} on a time interval satisfies
+\begin{equation}\label{eq:update}
+ X_\tau(v)=\begin{cases}\zeta_\tau(v),&\eta_\tau(v)=1,\\ G(X_{\tau-1})(v),&\eta_\tau(v)=0.\end{cases}
+\end{equation}
+This is a probabilistic cellular automaton with the strictly positive kernel
+\begin{equation}\label{eq:kernel}
+ p(a\mid x)=(1-\eps)\,\one\{a=G(x)(v)\}+\frac{\eps}{M},\qquad a\in\cA,
+\end{equation}
+applied independently at all sites. A law $\rho$ on configurations is \emph{stationary} if one step of \eqref{eq:update} with fresh innovations preserves it. Whenever several trajectories are compared they use the same innovations. Noise replaces the whole letter, tile and token together.
+
+\subsection{Monotonicity and the structure of the token dynamics}
+
+\begin{lemma}[Monotone]\label{lem:monotone}
+If $x\le x'$ then $G(x)\le G(x')$. Consequently two trajectories driven by the same innovations and ordered at one time are ordered at all later times.
+\end{lemma}
+\begin{proof}
+Let $H^{\til}(x)(w)=t\ne0$. Every tile that the tile check reads at $w$ is nonblank in $x$, so it is the same tile in $x'$, and $H^{\til}(x')(w)=t$. Let $H^{\tok}(x)(w)=s\ne0$. Then the tile check passes in $x$ with a permitted tile, hence in $x'$ with the same tile, and every token read is $s$ in $x$, hence $s$ in $x'$; so $H^{\tok}(x')(w)=s$. Thus every nonzero output of a provider persists with the same value, four agreeing providers in $x$ agree in $x'$, and $G(x)\le G(x')$ in each component. At a flagged vertex both trajectories receive the same letter.
+\end{proof}
+
+\begin{lemma}[Structure]\label{lem:structure}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The tile component of a trajectory is a function of the initial tiles, the flags and the tile components of the $\zeta$'s.
+\item Given the tile component of the trajectory, the tokens on the \emph{fibre} $\lambda\times\Z^4$ of a line $\lambda$ are a function of the initial tokens on that fibre and the innovations on that fibre.
+\item The map that exchanges the tokens $+$ and $-$ everywhere commutes with $G$, and so does the exchange on the fibre of one line.
+\item Given the tile component, the indicator field $\one\{X^{\tok}_\tau(v)=+\}$ is a function of its initial values, the flags and the indicators $\one\{\zeta^{\tok}_\tau(v)=+\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The tile check reads tiles only, which gives (a). The token check at $(u,P)$ reads tiles, and tokens at $(u,P)$, $(u,P\pm\bff_b)$ and $(u\pm\be_2,P)$, which lie on the fibre of the line of $u$; so $G^{\tok}(x)(u,P)$ reads tokens on that fibre only, which gives (b). The definition of $H^{\tok}$ is symmetric under the exchange of the two signs, and by (b) the exchange may be made on one fibre; this is (c). Finally $G^{\tok}(x)(v)=+$ exactly when four providers have a passing permitted tile and the token $+$ at all the sites they read, a condition on tiles and on the indicators of $+$; this is (d).
+\end{proof}
+
+\subsection{The lattice model}\label{sec:lattice-model}
+
+The lattice model lives on space-time, $\Z^{D}=\Z^\ell\times\Z^4\times\Z$ with $D=\ell+5$, and has the same alphabet $\cA$. Its energy counts disagreements with the rule: for a space-time configuration $\sigma$ and a vertex $(v,\tau)$,
+\begin{equation}\label{eq:energy}
+ E_{(v,\tau)}(\sigma)=\one\bigl\{\sigma_{(v,\tau)}\ne G\bigl(\sigma_{(\cdot,\tau-1)}\bigr)(v)\bigr\}\in\{0,1\} .
+\end{equation}
+This is one function $E:\cA^N\to\{0,1\}$ translated to every vertex, with stencil
+\[
+ N=\{0\}\cup\bigl\{(d,\,c_a+n,\,-1):(d,n)\in N_*,\ 0\le a\le4\bigr\} .
+\]
+Every element of $N$ has maximum norm at most $11$, so the model has radius $11$; two elements of $N$ can be at distance $12$ in the maximum norm. The inverse temperature attached to the noise rate $\eps$ is
+\begin{equation}\label{eq:beta}
+ \beta=\log\frac{M(1-\eps)+\eps}{\eps},\qquad\text{so that}\qquad q:=e^{-\beta}=\frac{\eps}{M(1-\eps)+\eps} .
+\end{equation}
+It is a computable real when $\eps$ is rational. Since $1+(M-1)q=M/(M(1-\eps)+\eps)$,
+\begin{equation}\label{eq:weights}
+ \frac{q^{E}}{1+(M-1)q}=\begin{cases}1-\eps+\eps/M,&E=0,\\ \eps/M,&E=1,\end{cases}
+\end{equation}
+which is the kernel \eqref{eq:kernel}: the Boltzmann factor of one vertex is the transition probability of the automaton, up to a constant that does not depend on the neighbours.

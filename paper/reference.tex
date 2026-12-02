@@ -1,0 +1,98 @@
+\section{Noise-free fields and canonical lifts}\label{sec:reference}
+
+\subsection{Legal noise-free fields}
+
+\begin{definition}[Reference fields]\label{def:fix}
+$\Fix$ is the set of pairs $(\theta,z)$ with $\theta\in B_0^{\Z^\ell}$ and $z\in\{0,+,-\}^{\Z^\ell}$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item if $\theta(u)\ne0$ then every neighbour $\theta(u\pm\be_a)$ is nonblank and matches $\theta(u)$;
+\item if $z(u)=s\ne0$ then $\theta(u)\ne0$, $\perm(\theta(u))=1$ and $z(u\pm\be_2)=s$.
+\end{enumerate}
+The \emph{clone} of $(\theta,z)$ is the configuration $R(u,P)=(\theta(u),z(u))$, constant in the transverse directions.
+\end{definition}
+
+$\Fix$ is a nearest-neighbour subshift of finite type on $\Z^\ell$ over the alphabet $\cA$. By (i) and connectedness, $\theta$ is either blank everywhere or a point of $Z$. By (ii), $z$ is constant on every line, it vanishes if $\theta$ is blank, and it can be nonzero only on a line all of whose sites carry permitted tiles; conversely any assignment of signs to such lines is allowed. The blank field $(\blank,0)$ belongs to $\Fix$; we write $\blank$ for it and for its clone. We write $\MTI(Y)$ for the invariant probability measures on a subshift $Y$.
+
+A clone is fixed by the checker and by the rule: at every site, the checks of Definition~\ref{def:checker} pass exactly where the clone is nonblank, so every provider returns $R(u,P+c_a)=R(u,P)$ and $G(R)=R$.
+
+\subsection{Three deterministic lemmas}
+
+The following statements hold for every realization of the innovations.
+
+\begin{lemma}[Error cover]\label{lem:cover}
+Let $R$ be the clone of a point of $\Fix$ and let $X$ be a trajectory on a time interval $[t_0,t_1]$ such that every site $v$ with $X_{t_0}(v)\ne R(v)$ has $(v,t_0)\in\mk$. Then $X_\tau(v)\ne R(v)$ implies $(v,\tau)\in\mk$ for all $\tau\in[t_0,t_1]$.
+\end{lemma}
+\begin{proof}
+By induction on $\tau$. Let $(v,\tau)$ be clean, $\tau>t_0$, $v=(u,P)$. By Lemma~\ref{lem:budget} it is unflagged and at least four providers have only clean parents, at which $X_{\tau-1}=R$ by induction. The checker at $(u,P+c_a)$ reads only the parents of provider $a$, so each of these providers returns its value on $R$, which is $R(u,P)$. If the tile of $R(u,P)$ is $t\ne0$, four providers return $t$ and $G^{\til}=t$; if it is $0$, at most one provider returns a nonblank tile and $G^{\til}=0$. The same holds for the token.
+\end{proof}
+
+\begin{lemma}[Discrepancy paths]\label{lem:discrepancy}
+Let $X,\widetilde X$ be two trajectories on $[t_0,t_1]$ with the same innovations. If $X_\tau(v)\ne\widetilde X_\tau(v)$ with $\tau>t_0$, then $(v,\tau)$ is unflagged and some parent of some provider of $(v,\tau)$ is again a discrepancy. Hence there is a path of $\tau-t_0$ ordinary edges going backward from $(v,\tau)$ all of whose vertices are discrepancies. If the tile components of $X$ and $\widetilde X$ agree everywhere, the path stays on the fibre of the line of $v$.
+\end{lemma}
+\begin{proof}
+A flag writes the same letter in both. At an unflagged vertex both letters are outputs of $G$, which reads only the parents of the five providers. The last sentence is Lemma~\ref{lem:structure}(b).
+\end{proof}
+
+\begin{lemma}[Coherence]\label{lem:coherence}
+In a trajectory defined at all times $\tau\in\Z$, two clean vertices $(u,P,\tau)$ and $(u,Q,\tau)$ with nonblank tiles carry the same tile, and two such vertices with nonzero tokens carry the same token.
+\end{lemma}
+\begin{proof}
+Suppose the tiles are $t\ne t'$. Both vertices are unflagged, so each tile is an output of the rule and is returned by at least four providers; the two sets of supporting providers share at least three indices. By Lemma~\ref{lem:budget} each vertex has at most one provider with a marked parent. So some index $a$ supports both, with only clean parents at both vertices. At time $\tau-1$ the site $(u,P+c_a)$ and its transverse neighbours then carry $t$, the site $(u,Q+c_a)$ carries $t'$, and all these vertices are clean. If $P=Q$ this is a contradiction. Otherwise choose a transverse unit vector $n$ with $\|P+n-Q\|_1=\|P-Q\|_1-1$: the clean vertices $(u,P+c_a+n,\tau-1)$ and $(u,Q+c_a,\tau-1)$ carry $t$ and $t'$ and are one step closer. After $\|P-Q\|_1$ repetitions two different tiles sit at one vertex. For tokens the argument is the same, since a passing token check requires the same token at the centre and at its transverse neighbours.
+\end{proof}
+
+\subsection{The canonical trajectory}
+
+Let $(\theta,z)\in\Fix$ with clone $R$. For $T\ge0$ let $X^{R,-T}$ be the trajectory started from $R$ at time $-T$.
+
+\begin{proposition}[Canonical trajectory]\label{prop:canonical}
+Almost surely, for every vertex $(v,\tau)$ the letter $X^{R,-T}_\tau(v)$ is the same for all sufficiently large $T$. The limit $X^R$ is a trajectory defined at all times, it is a translation-covariant measurable function of $R$ and the innovations, $X^R_\tau$ depends only on innovations at times at most $\tau$, and $X^R_\tau(v)\ne R(v)$ only if $(v,\tau)\in\mk$. Moreover, for every $T\ge1$, outside the event $B_T(v,0)$ of Proposition~\ref{prop:noise},
+\begin{equation}\label{eq:stabilize}
+ X^{R,-T}_0(v)=X^{R,-T'}_0(v)\ \text{ for all }T'>T,\qquad\text{hence}\qquad X^{R,-T}_0(v)=X^R_0(v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $T'>T$. Both trajectories satisfy the hypothesis of Lemma~\ref{lem:cover} from their starting times, so each differs from $R$ only at marked vertices. If they differ at $(v,0)$, Lemma~\ref{lem:discrepancy} applied on $[-T,0]$ gives a backward path of $T$ edges from $(v,0)$ all of whose vertices are discrepancies. A discrepancy is a place where one of the two trajectories differs from $R$, hence is marked. So $B_T(v,0)$ occurs. This proves the first part of \eqref{eq:stabilize}. The events $B_T$ decrease and their probabilities tend to zero, so almost surely the letter at $(v,0)$ is eventually constant in $T$; the same holds at every vertex by translation in time, and there are countably many vertices. The rule reads finitely many sites, so the limit satisfies \eqref{eq:update} at every vertex. The remaining properties pass to the limit. The exceptional events $B_T$ are functions of the flags alone and do not involve $R$; so, almost surely, the conclusions hold for the clones of all points of $\Fix$ simultaneously, also for a clone chosen at random in a way that depends on the realization.
+\end{proof}
+
+\begin{definition}\label{def:phi}
+For a point $(\theta,z)$ of $\Fix$ with clone $R$, and $T\ge0$,
+\[
+ f_T(\theta,z)=\Prob\bigl(X^{R,-T,\tok}_0(0)=+\bigr),\qquad\phi(\theta,z)=\Prob\bigl(X^{R,\tok}_0(0)=+\bigr),
+\]
+the probabilities that the token at the origin is $+$ in the trajectory started at time $-T$ and in the canonical trajectory.
+\end{definition}
+
+\begin{lemma}[A computable function]\label{lem:phi}
+The number $f_T(\theta,z)$ depends only on the restriction of $(\theta,z)$ to $\{-T,\ldots,T\}^\ell$; for rational $\eps$ it is a rational number computable from that pattern and from $T$; the same formula defines $f_T$ on every pattern on $\{-T,\ldots,T\}^\ell$ over $\cA$. On $\Fix$, for $T\ge1$,
+\[
+ |\phi-f_T|\le\delta_T .
+\]
+In particular $\phi$ is continuous on $\Fix$.
+\end{lemma}
+\begin{proof}
+The letter at the origin at time $0$ is a function of the starting configuration and the innovations in the backward cone of the origin, which in $T$ steps reaches logical distance at most $T$ and finitely many sites. The probability is a finite sum of products of the rational numbers $\eps$, $1-\eps$ and $1/M$. The bound is \eqref{eq:stabilize} and Proposition~\ref{prop:noise}(b).
+\end{proof}
+
+\begin{lemma}[Canonical lift]\label{lem:lift}
+Let $\nu\in\MTI(\Fix)$, and let $\rho_\nu$ be the law of $X^R_0$ when $(\theta,z)$ has law $\nu$ and is independent of the innovations. Then $\rho_\nu$ is an invariant stationary law of the noisy automaton, and $\rho_\nu(g_+)=\int\phi\dd\nu$.
+\end{lemma}
+\begin{proof}
+$X^R$ is a trajectory at all times and $R$ does not depend on time, so the law of $X^R_\tau$ does not depend on $\tau$; $X^R_{\tau-1}$ is independent of the innovations at time $\tau$; hence the law is stationary. It is invariant under logical translations because $\nu$ is and the construction is covariant, and under transverse translations because $R$ is constant in the transverse directions and the innovations are independent and identically distributed.
+\end{proof}
+
+We call $\rho_\nu$ the \emph{canonical lift} of $\nu$. The lift of the blank field is the stationary state reached from the empty configuration.
+
+\subsection{The token at a site depends on its own line}
+
+\begin{lemma}[One line]\label{lem:oneline}
+Let $(\theta,z)\in\Fix$ and $s=z(0)$. Then $\phi(\theta,z)=m_s(\theta)$, where $m_s(\theta)$ is the value of $\phi$ at the field with tiles $\theta$, token $s$ on the line through the origin and no other token. Moreover
+\[
+ 0\le m_0\le p,\qquad m_+\ge1-p,\qquad m_-=m_0,\qquad 1-p\le m_+-m_0\le1,
+\]
+where $m_+$ and $m_-$ are defined when all tiles of $\theta$ on the line through the origin are permitted.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:structure}(a),(b), in the trajectories started from the clones of $(\theta,z)$ and of the one-line field, the tile components coincide and so do the tokens on the fibre of the line through the origin; so the functions $f_T$ agree, and so do their limits. At a clean vertex the canonical trajectory equals its clone (Proposition~\ref{prop:canonical}), which gives $m_0\le p$ and $m_+\ge1-p$. The fields with token $0$ and with token $-$ on the line have the same indicator of $+$, so $m_-=m_0$ by Lemma~\ref{lem:structure}(d). For the last claim, the clones with $0$ and with $+$ on the line are ordered, so by Lemma~\ref{lem:monotone} the two canonical trajectories are ordered; hence $m_+-m_0$ is the probability that the token at the origin is $+$ in the upper trajectory and not in the lower one, and this happens whenever the origin is clean at time $0$.
+\end{proof}
+
+The lemma compares two fields that differ on one line and share their tiles. It does not say that tokens on different lines are independent given the tiles, and no such statement is used.

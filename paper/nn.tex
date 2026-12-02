@@ -1,0 +1,52 @@
+\section{Nearest-neighbour tables}\label{sec:nn}
+
+The models above have stencils of radius $11$. At the single inverse temperature $\beta_0=\log2$ every model with nonnegative integer energies can be rewritten with interactions between nearest neighbours only, on a larger alphabet, without changing its Gibbs states on the original letters. The device is that of \cite[Section~8.1]{dmonsets}: copies of the letters that a term reads are carried to the site of the term along paths of noisy registers, and the term is replaced by a function at one site that undoes the noise of the paths. At one temperature no blocking of sites and no change of temperature is needed.
+
+\begin{proposition}[Nearest-neighbour form]\label{prop:nn}
+Let $(\cA,N,E)$ be a model on $\Z^D$ with $E:\cA^N\to\{0,1,2,\ldots\}$. There is a model on $\Z^D$ whose letters are tuples with a first component in $\cA$, and whose energy is a sum of nonnegative integer functions of one letter and of the two letters of a pair of nearest neighbours $\{x,x+\be_i\}$, such that at inverse temperature $\log2$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item its Gibbs states are exactly the Gibbs states of $(\cA,N,E)$ with the other components added as follows: conditional on the field of first components, the groups of registers and the colour belonging to distinct anchors are independent, the joint law of the group of an anchor depends on the first components in the fixed finite stencil of that anchor, and the regrouping of the registers at the sites where they are kept commutes with translations (registers of one group are in general not independent of each other); invariant states correspond to invariant states and ergodic states to ergodic states, and the means of the observables of $(\cA,N,E)$ are the same;
+\item an involution of $\cA$ that preserves $E$ extends to an involution of the new alphabet that acts on the first component as before and preserves each term of the new energy.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Registers.} For every $n\in N\setminus\{0\}$ fix a path $n=y^n_0,y^n_1,\ldots,y^n_{r_n}=0$ in $\Z^D$ whose consecutive points are nearest neighbours. For every site $x$, the term of $x$ gets \emph{registers} $\rho^{x,n,j}\in\cA$, $n\in N\setminus\{0\}$, $1\le j\le r_n$, and a colour $c_x$. The register $\rho^{x,n,j}$ is kept at the site $x+y^n_j$, and the colour at $x$; so a site holds $\sum_nr_n$ registers and one colour, and the registers $\rho^{x,n,r_n}$ are at $x$. Put $\rho^{x,n,0}=\sigma_{x+n}$. The new energy has, for a positive integer $J_{\mathrm c}$ chosen below, the \emph{copy} terms
+\[
+ J_{\mathrm c}\,\one\{\rho^{x,n,j}\ne\rho^{x,n,j-1}\},\qquad1\le j\le r_n,
+\]
+each a function of the letters at the nearest neighbours $x+y^n_{j-1}$ and $x+y^n_j$, and a \emph{terminal} term at $x$, the colour energy \eqref{eq:compile} of a positive rational table $\mathsf v$ on the tuples $(\sigma_x,(\rho^{x,n,r_n})_n)$, a function of the letter at $x$.
+
+\emph{The terminal table.} Let $m=|\cA|$ and let $\Pi$ be the $m\times m$ matrix with all entries $1/m$. One copy term has the weights $2^{-J_{\mathrm c}\one\{a\ne a'\}}$, a matrix with constant row sums $1+(m-1)2^{-J_{\mathrm c}}$, equal to this constant times $\Pi+\lambda(1-\Pi)$ with
+\[
+ \lambda=\frac{1-2^{-J_{\mathrm c}}}{1+(m-1)2^{-J_{\mathrm c}}}\in(0,1).
+\]
+Since $\Pi$ is a projection, a path of $r$ copies has the weight matrix $(1+(m-1)2^{-J_{\mathrm c}})^r\,\mathsf K_r$ with $\mathsf K_r=\Pi+\lambda^r(1-\Pi)$, a symmetric matrix with the rational inverse $\Pi+\lambda^{-r}(1-\Pi)$, which tends to the identity as $J_{\mathrm c}\to\infty$. Let $\mathsf w(a_0,(a_n)_n)=2^{-E(a_0,(a_n)_n)}$ and
+\[
+ \mathsf v\bigl(a_0,(\rho_n)_n\bigr)=\sum_{(a_n)_n}\prod_n\mathsf K_{r_n}^{-1}(\rho_n,a_n)\,\mathsf w\bigl(a_0,(a_n)_n\bigr).
+\]
+As $J_{\mathrm c}\to\infty$, $\mathsf v\to\mathsf w>0$; let $J_{\mathrm c}$ be the least positive integer for which every entry of $\mathsf v$ is positive, found by exact rational tests.
+
+\emph{Summing out one term.} Fix the letters of $\cA$. The registers and the colour of the term of $x$ enter no other term. The sum of their Boltzmann weights at $\log2$ over all their values is a constant times
+\[
+ \sum_{(\rho_n)_n}\prod_n\mathsf K_{r_n}(\sigma_{x+n},\rho_n)\,\mathsf v\bigl(\sigma_x,(\rho_n)_n\bigr)=\mathsf w\bigl(\sigma_x,(\sigma_{x+n})_n\bigr)=2^{-E(\sigma_{x+N})},
+\]
+by \eqref{eq:compile-sum} and because $\mathsf K_r\mathsf K_r^{-1}=1$. So the new model is a decorated model in the sense of Lemma~\ref{lem:private}, with the family of the registers and the colour of the term of $x$ as the colour of $x$, kept at sites within a bounded distance of $x$; its visible model is $(\cA,N,E)$ at $\log2$. Lemma~\ref{lem:private} and the remark after it give (a); ergodicity is preserved because the lift is an image of the product of the state with an independent field of independent identically distributed variables.
+
+(b) Let the involution act on every register as on $\cA$ and trivially on the colours. The copy terms are unchanged. The matrices $\mathsf K_r^{-1}$ commute with permutation matrices and $\mathsf w$ is invariant, so $\mathsf v$ is invariant, and the colour energy \eqref{eq:compile} depends on its first argument only through the value of the table.
+\end{proof}
+
+\begin{corollary}[Nearest-neighbour models]\label{cor:nn}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Theorem~\ref{thm:magnet} holds, with the same constant $C$ and on $\Z^9$, for a model whose energy is a sum of nonnegative integer functions of one letter and of pairs of nearest neighbours.
+\item The conclusions of Theorem~\ref{thm:family} hold at the common inverse temperature $\log2$ for a computable family of such models on $\Z^7$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Apply Proposition~\ref{prop:nn} to the signed magnet model of Section~\ref{sec:signed-levels} used in Section~\ref{sec:proof-magnet}, before thermal decoration. Its original letters retain the decoding of the phases, the honesty of the certificates and the level events. Proposition~\ref{prop:nn}(a) preserves the extrema and the level contributions of Theorem~\ref{thm:magnet-full} and Proposition~\ref{prop:signed-levels}, as well as the ergodicity of the witnesses. The two observables $g_{\mathrm{odd}}$ and $g_{\mathrm{th}}$ are functions of the first component. The reversal of the spins $s$ extends by (b) to an involution that preserves each term, and it fixes $g_{\mathrm{th}}$. Now apply the thermal decoration of Lemma~\ref{lem:thermal} with $g=g_{\mathrm{th}}$ to the list of the terms of the new model. A decorated pair term is again a function of two neighbouring letters, its colours being kept at the anchor of the term, which is one of the two sites, and the term $\mathsf u'$ is a function of one letter. Lemma~\ref{lem:thermal}(a)--(d) then gives the statements of Theorem~\ref{thm:heat}, with $B$ the sum of the bounds of the new terms and the same extreme means $\pm C\vartheta$ of $g_{\mathrm{th}}$, hence the same latent heat. The order of the two steps matters: routing a model that has already been decorated would preserve its Gibbs states at $\log2$ and say nothing about the slopes of its pressure in the temperature.
+
+(b) Apply Proposition~\ref{prop:nn} to the models of Corollary~\ref{cor:common}, with the involution that exchanges the tokens. The integer $J_{\mathrm c}$ and the tables are computable from $e$. Means of the sign are preserved, so (a) and (b) of Theorem~\ref{thm:family} hold, and (c) follows as there, with Remark~\ref{rem:ceiling} for membership in $\Pi^0_2$.
+\end{proof}
+
+\begin{remark}[Theorem~\ref{thm:one} at $\log2$]\label{rem:one-log2}
+Let $M$ be the number of letters of the model of Theorem~\ref{thm:one} and let $L$ be an integer so large that $\eps_L=M/(2^L+M-1)\le10^{-30}$. Then $M(1-\eps_L)+\eps_L=M2^L/(2^L+M-1)$, so $\beta_{\eps_L}=L\log2$. The model with the energy $L\cdot E\in\{0,L\}$ at inverse temperature $\log2$ has the same Boltzmann factors as the model $E$ at $\beta_{\eps_L}$. So the conclusions of Theorem~\ref{thm:one} hold at inverse temperature $\log2$ for a model with the two energies $0$ and $L$, and by Proposition~\ref{prop:nn} for a model with nonnegative integer nearest-neighbour energies. As $M$ is not known, neither is $L$: the temperature is known in this normalization and the energy scale is not.
+\end{remark}

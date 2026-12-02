@@ -1,0 +1,147 @@
+\section{Marks: the two noise estimates}\label{sec:noise}
+
+The estimates on the noise that both constructions use are in this section. Every vertex of the computational lattice of Section~\ref{sec:geometry} carries a \emph{flag}, and the flags are independent Bernoulli variables with one parameter $\eps$. In Section~\ref{sec:vote} a vertex is flagged when one of the comparisons it makes is unreliable (Definition~\ref{def:voteflags}); in Sections~\ref{sec:model}--\ref{sec:family} the flags are the noise events of an automaton. The section concerns a random set of vertices, the \emph{marks}, that is a function of the flags alone and covers every place where noise can have changed anything. The construction and the contour argument are those of \cite[Section~2 and Section~14]{dmforgetting}, for the present geometry; they belong to the family of Toom's stability proof \cite{toom,bermansimon,gacs}. The tile set $Z$ plays no role here.
+
+\subsection{The mark field}
+
+A \emph{vertex} is a triple $(u,P,\tau)$. An \emph{ordinary edge} joins $(u,P,\tau)$ to $(u+d,\,P+c_a+n,\,\tau-1)$ for $d\in\{-1,0,1\}^\ell$, $0\le a\le4$ and $n\in\{0,\pm\bff_1,\ldots,\pm\bff_4\}$; we say that the edge \emph{goes through provider $a$}. Every parent of provider $a$ of a vertex (Definition~\ref{def:providers}) is joined to it by an ordinary edge through provider $a$. The parents of two different providers are different vertices, because $\|c_a-c_{a'}\|_1\ge10$ for $a\ne a'$ while $\|n-n'\|_1\le2$.
+
+\begin{definition}[Marks]\label{def:marks}
+The mark field $\mk$ is the least set of vertices that contains every flagged vertex and contains a vertex whenever two distinct providers of that vertex each have a marked parent. A vertex is \emph{clean} if it is not marked.
+\end{definition}
+
+The least such set is the union of the sets $J_0\subset J_1\subset\cdots$, where $J_0$ is the set of flags and $J_{r+1}$ adds to $J_r$ every vertex with marked parents in $J_r$ in two distinct providers. Hence every mark has a finite derivation ending at flags: a marked unflagged vertex of rank $r+1$ has two marked parents of rank at most $r$ in distinct providers. The field $\mk$ is a function of the flags, it commutes with all space-time translations, and $(v,\tau)\in\mk$ depends only on flags at times at most $\tau$.
+
+\begin{lemma}[Budget]\label{lem:budget}
+A clean vertex is unflagged, and at most one of its five providers has a marked parent.
+\end{lemma}
+\begin{proof}
+Both statements are the definition of $\mk$.
+\end{proof}
+
+\subsection{Contours}
+
+The next lemma is \cite[Lemma~2.3]{dmforgetting} in the geometry of \cite[Section~14]{dmforgetting}. The statement there is for a different stencil and has the constant $16$ in place of $50$; the proof uses the stencil only through the gains of five affine potentials, and we reproduce it with the gains of the present stencil.
+
+Define five \emph{charges}, functions of the transverse and time coordinates of a vertex:
+\begin{equation}\label{eq:charges}
+ \psi_a(P,\tau)=-P_a-2\tau\quad(1\le a\le4),\qquad\psi_0(P,\tau)=\sum_{b=1}^4P_b+8\tau .
+\end{equation}
+Their sum is identically zero. The \emph{gain} of charge $a$ along an ordinary edge is its value at the earlier endpoint minus its value at the later one. For an edge through provider $a'$ with transverse step $c_{a'}+n$, the gains are
+\begin{equation}\label{eq:gains}
+ \psi_a:\ \ 2-10\cdot\one\{a'=a\}-n_a\quad(1\le a\le4),\qquad\psi_0:\ \ 10\cdot\one\{a'\ne0\}+\sum_bn_b-8 .
+\end{equation}
+Since $|n_a|\le1$ and $|\sum_bn_b|\le1$: every gain is at least $-9$, and the gain of charge $a$ is at least $1$ along every edge that does not go through provider $a$. We call an edge \emph{good} for charge $a$ if it does not go through provider $a$.
+
+\begin{lemma}[Contour]\label{lem:contour}
+Let $w$ be a marked vertex. There is a connected finite graph of ordinary edges that contains $w$ and $m\ge1$ distinct flagged vertices, has at most $50(m-1)$ edges, and all of whose vertices have times between the time of its earliest flag and the time of $w$. Hence the time of its earliest flag is at least the time of $w$ minus $50(m-1)$. If $w$ is unflagged then $m\ge2$; if $w$ is flagged one may take the graph $\{w\}$ with $m=1$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be marked and unflagged. \emph{Support graph.} By the finite derivation of $w$, choose for every marked unflagged vertex that occurs two \emph{supports}: marked parents of smaller rank in two distinct providers. Starting from $w$ and stopping at flagged vertices, even when these have marked parents, we obtain a finite directed graph $\Sigma$ in which every vertex is reachable from $w$, every edge lowers the time by one, the \emph{terminals} are flagged vertices, and every nonterminal has exactly two outgoing edges, through distinct providers. For a vertex $x$ of $\Sigma$ let $D(x)$ be the nonempty set of terminals reachable from $x$; then $D(x)=\{x\}$ for a terminal and $D(x)=D(y)\cup D(y')$ for a nonterminal with supports $y,y'$. For each charge, at least one of the two supports of a nonterminal is reached by a good edge; fix such a \emph{good support} for each charge at each nonterminal. Following good supports from any vertex reaches a terminal.
+
+\emph{Exposure.} Process the nonterminals in order of decreasing time. The \emph{frontier} is initially $\{w\}$; exposing a nonterminal $x$ of the frontier replaces it by its two supports, a support that is already present being kept once. Terminals stay in the frontier. Since every edge lowers the time by one, when $x$ is exposed no vertex from which $x$ is reachable remains, so each nonterminal is exposed once and at the end the frontier is the set of all terminals. Call two frontier vertices \emph{overlapping} if their sets $D$ meet, and consider the components of the overlap relation; the \emph{terminal set} of a component is the union of the sets $D$ of its members. Terminal sets of different components are disjoint.
+
+Exposing $x$ with supports $y,y'$ changes only the component $C$ of $x$. Indeed $D(y),D(y')\subset D(x)$, so a frontier vertex overlapping $y$ or $y'$ overlaps $x$ and lies in $C$. Moreover every other member $z$ of $C$ is joined, in the new frontier, to $y$ or to $y'$: take an overlap path from $z$ to $x$ in $C$ that meets $x$ only at its end; its last vertex before $x$ overlaps $x$, hence overlaps $y$ or $y'$, because $D(x)=D(y)\cup D(y')$. So $C$ is replaced either by one component with the same terminal set, or by two components, one containing $y$ and one containing $y'$, whose terminal sets partition that of $C$. We call the second case a \emph{split} (Figure~\ref{fig:split}).
+
+\emph{Arms.} An \emph{arm} of charge $a$ is a directed path in $\Sigma$ ending at a terminal. Create a \emph{source} at $w$ with five arms, one for each charge, each following good supports from $w$. We maintain the invariant: for every component of the frontier and every charge $a$, exactly one arm of charge $a$ created so far ends in the terminal set of that component. It holds at the start. An exposure without a split preserves it. At a split at $x$, for each charge exactly one of the two daughters contains the endpoint of the existing arm; create a new source at $x$, and for each charge let its new arm go from $x$ to the support that lies in the other daughter, and from there follow good supports. This arm ends in the terminal set of that daughter, so the invariant is restored. The first edge of a new arm need not be good; all its later edges are good, and all edges of the five arms of the original source are good.
+
+At the end every component is a single terminal. Hence, for each charge, the arms of that charge give a bijection between sources and terminals: each source starts one arm of each charge and each terminal ends one arm of each charge.
+
+\emph{The abstract graph.} Take a separate copy of every arm. Identify the five starting points of the arms of one source, and identify the endpoints of all arms that end at the same terminal. Different sources stay different even if they sit at the same vertex. Let $K$ be the connected component of the original source in the resulting graph. Every arm lies in one component, so in $K$ the arms of each charge still give a bijection between its sources and its terminals. Let $m$ be the number of terminals of $K$; then $K$ has $m$ sources.
+
+\emph{Counting.} Sum, over all arms in $K$, the gain of the charge of the arm along its edges. The sum telescopes to the sum over terminals of $K$ of $\sum_a\psi_a$ minus the sum over sources of $K$ of $\sum_a\psi_a$, and both vanish because $\sum_a\psi_a\equiv0$. Let $e$ be the number of edges of all arms in $K$, counted with multiplicity. Only the first edges of the arms of the $m-1$ sources other than the original one can fail to be good; these are at most $5(m-1)$ edges and each gains at least $-9$. All other edges gain at least $1$. Therefore
+\[
+ 0\ \ge\ \bigl(e-5(m-1)\bigr)-9\cdot5(m-1),\qquad\text{that is,}\qquad e\le50(m-1).
+\]
+The original source has outgoing edges, so $e>0$ and $m\ge2$.
+
+\emph{Projection.} Map $K$ to the vertices and ordinary edges it uses. The image is connected, contains $w$ and the $m$ distinct flagged terminals of $K$, and has at most $e\le50(m-1)$ edges. Every vertex of $\Sigma$ is reachable from $w$ by time-lowering edges, so no vertex is later than $w$. A vertex of least time in $K$ is a terminal, since every other vertex of $K$ has an outgoing edge. A path in the image from $w$ to such a terminal has at most $e$ edges, each changing the time by one, so the time span is at most $50(m-1)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,x=1cm,y=1cm,
+ v/.style={circle,draw,inner sep=1.6pt},t/.style={rectangle,draw,fill=black!70,inner sep=2.2pt}]
+% support graph around a split
+\node[v,label=above:{$x$}] (x) at (0,2.2) {};
+\node[v,label=left:{$y$}] (y) at (-1.3,1.1) {};
+\node[v,label=right:{$y'$}] (yp) at (1.3,1.1) {};
+\node[t,label=below:{$T_1$}] (t1) at (-2.0,0) {};
+\node[t,label=below:{$T_2$}] (t2) at (-0.7,0) {};
+\node[t,label=below:{$T_3$}] (t3) at (0.9,0) {};
+\node[t,label=below:{$T_4$}] (t4) at (2.1,0) {};
+\draw[->] (x)--(y); \draw[->] (x)--(yp);
+\draw[->] (y)--(t1); \draw[->] (y)--(t2); \draw[->] (yp)--(t3); \draw[->] (yp)--(t4);
+\node[anchor=west,align=left] at (3.0,2.1) {before exposing $x$: one component,\\terminal set $\{T_1,T_2,T_3,T_4\}$;\\the arm of charge $a$ ends at $T_1$};
+\node[anchor=west,align=left] at (3.0,0.75) {after: two daughters, with terminal sets\\$\{T_1,T_2\}$ and $\{T_3,T_4\}$; a new source at $x$\\sends a new arm of charge $a$ through $y'$};
+% old arm (charge a) and new arm
+\draw[blue!70!black,line width=1.1pt,->] (-0.12,2.08) .. controls (-0.9,1.7) and (-1.55,1.3) .. (-1.47,1.02) .. controls (-1.75,0.6) .. (-2.07,0.17);
+\draw[orange!80!black,line width=1.1pt,densely dashed,->] (0.12,2.08) .. controls (0.9,1.7) and (1.5,1.35) .. (1.44,1.02) .. controls (1.2,0.6) .. (0.97,0.17);
+\node[blue!70!black] at (-2.1,1.85) {old arm};
+\node[orange!80!black] at (2.1,1.85) {new arm};
+\end{tikzpicture}
+\caption{A split, for one charge. Squares are flagged terminals. Before $x$ is exposed, its component of the frontier has one arm of each charge ending in its terminal set. Exposing $x$ replaces it by its supports $y,y'$; here their terminal sets are disjoint, so the component splits. The daughter that has lost the endpoint of the old arm receives a new arm from a new source at $x$. Only the first edge of the new arm may have a negative gain, and each new source is paid for by at least one new terminal.}
+\label{fig:split}
+\end{figure}
+
+The contour pays for its length with distinct flags, not with the leaves of an unfolded tree: branches of the support graph may merge, and a flag reached twice is one flag. This is what allows the probability bound below to use one independent factor $\eps$ per flag.
+
+\subsection{Volume and the two estimates}
+
+Let $\mathcal G$ be the undirected graph of ordinary edges, with graph distance $\operatorname{dist}$, and for $0<y<1$ let $Z_{\mathcal G}(y)=\sum_{x}y^{\operatorname{dist}(x_0,x)}$, which does not depend on $x_0$.
+
+\begin{lemma}[Volume]\label{lem:volume}
+The ball of radius $r$ in $\mathcal G$ has at most $(2r+1)^{\ell+1}(22r+1)^4\le C_\ell(r+1)^{n}$ vertices, with $C_\ell=2^{\ell+1}22^4$ and $n=\ell+5$. Consequently, for $0<y<1$,
+\begin{equation}\label{eq:Zbound}
+ Z_{\mathcal G}(y)\le Z(y):=\frac{C_\ell\,n!}{(1-y)^{n}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+One edge changes the time by one, each logical coordinate by at most one, and each transverse coordinate by at most $11$. This gives the count, and $2r+1\le2(r+1)$, $22r+1\le22(r+1)$. Let $b_r$ be the size of the ball; the number of vertices at distance exactly $r$ is $b_r-b_{r-1}$, so $Z_{\mathcal G}(y)=(1-y)\sum_{r\ge0}b_ry^r$. Finally $(r+1)^n\le(r+1)(r+2)\cdots(r+n)=n!\binom{r+n}{n}$ and $\sum_{r\ge0}\binom{r+n}{n}y^r=(1-y)^{-(n+1)}$.
+\end{proof}
+
+We use two general facts from \cite{dmforgetting}, both elementary. \emph{Counting flag positions} \cite[Lemma~2.3B]{dmforgetting}: in a graph with independent flags of density $\eps$, if an event forces, for some $m$ in a set $\Phi$, the existence of $m$ distinct flagged vertices $T_1,\ldots,T_m$ with $\sum_{i=1}^m\operatorname{dist}(T_{i-1},T_i)\le L(m)$, where $T_0=x_0$ is a fixed vertex, then its probability is at most $\sum_{m\in\Phi}\eps^m\,y^{-L(m)}Z_{\mathcal G}(y)^m$ for every $0<y<1$. The proof is a union bound over the positions $(T_1,\ldots,T_m)$, each of which has probability $\eps^m$, using $\one\{s\le L\}\le y^{s-L}$. \emph{Walk ordering} \cite[Lemma~2.3C]{dmforgetting}: distinct vertices visited by a walk of length $L$ from $x_0$, listed in the order of first visit, satisfy $\sum_i\operatorname{dist}(T_{i-1},T_i)\le L$; and a connected graph with at most $k$ edges has a closed walk of length at most $2k$ from any of its vertices through all its vertices.
+
+For $T\ge1$ and a vertex $w$, let $B_T(w)$ be the event that there is a path of $T$ ordinary edges going backward in time from $w$ whose first $T$ vertices, $w$ included, are marked. These events decrease in $T$.
+
+\begin{proposition}[Sparse marks, short marked paths]\label{prop:noise}
+Let $\ell\in\{2,3,4\}$ and $0<\eps\le10^{-30}$. Put $y=\frac{93}{100}$, $\lambda=\eps Z(y)y^{-100}$ and $\kappa=\eps Z(y)y^{-150}$, with $Z(y)$ from \eqref{eq:Zbound}. Then $\lambda<1$, $\kappa\le\frac1{100}$, and:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $p:=\Prob(w\in\mk)\le\eps+\eps Z(y)\dfrac{\lambda}{1-\lambda}\le10^{-9}$;
+\item $\Prob(B_T(w))\le\delta_T:=\dfrac{\kappa^{\lceil T/50\rceil}}{1-\kappa}$ for every $T\ge1$.
+\end{enumerate}
+Almost surely no vertex is the start of an infinite backward path of marked vertices. If $\eps$ is rational, so are $\kappa$ and $\delta_T$.
+\end{proposition}
+
+\begin{proof}
+(a) A flagged vertex costs $\eps$. If $w$ is marked and unflagged, Lemma~\ref{lem:contour} gives a connected graph with at most $50(m-1)$ edges containing $w$ and $m\ge2$ distinct flags. A closed walk of length at most $100(m-1)$ from $w$ visits them all, and by the two facts above, with $L(m)=100(m-1)$,
+\[
+ \Prob(w\in\mk,\ w\text{ unflagged})\le\sum_{m\ge2}\eps^m\,y^{-100(m-1)}Z_{\mathcal G}(y)^m\le\eps Z(y)\sum_{m\ge2}\lambda^{m-1}=\eps Z(y)\frac{\lambda}{1-\lambda}.
+\]
+
+(b) On $B_T(w)$ fix such a path $w=w_1,w_2,\ldots,w_{T+1}$; the time of $w_i$ is the time of $w$ minus $i-1$. Take a contour of $w_1$ as in Lemma~\ref{lem:contour}, with $m_1$ flags and earliest flag at time $s_1$. If the path vertex at time $s_1-1$ is among $w_1,\ldots,w_T$, it is marked; take a contour of it, with $m_2$ flags and earliest flag at time $s_2$, and continue until the vertices $w_1,\ldots,w_T$ are exhausted. The contours lie in disjoint intervals of time, so their flags are distinct; let $m=\sum_im_i$. The path vertices whose times lie between $s_i$ and the time of the root of the $i$-th contour number at most $50(m_i-1)+1\le50m_i$; call their intersection with $\{w_1,\ldots,w_T\}$ the block covered by the $i$-th contour. For the last contour the interval of time may run beyond $w_T$, and only its intersection with the first $T$ path vertices is the covered block. The blocks exhaust $w_1,\ldots,w_T$; so $T\le50m$ and $m\ge\lceil T/50\rceil$. A flagged path vertex is allowed: its contour is a single vertex and covers one step. Now walk from $w$: make the closed tour of the first contour, of length at most $100(m_1-1)$, follow the path down to the start of the second contour, at most $50(m_1-1)+1$ edges, tour it, and so on, ending with the tour of the last contour. This walk has length at most $\sum_i\bigl(150(m_i-1)+1\bigr)\le150m$ and visits $m$ distinct flags. With $\Phi=\{m\ge\lceil T/50\rceil\}$ and $L(m)=150m$ the two facts give
+\[
+ \Prob(B_T(w))\le\sum_{m\ge\lceil T/50\rceil}\bigl(\eps\,y^{-150}Z(y)\bigr)^m=\frac{\kappa^{\lceil T/50\rceil}}{1-\kappa}.
+\]
+An infinite backward marked path from $w$ implies $B_T(w)$ for all $T$, and $\delta_T\to0$; there are countably many vertices.
+
+\emph{Numbers.} At $\eps=10^{-30}$ and $y=\frac{93}{100}$ the values of $\lambda$, $\kappa$ and of the bound in (a) are given in Table~\ref{tab:numbers}. They are rational numbers, and the inequalities $\lambda<1$, $\kappa\le\frac1{100}$ and $\eps+\eps Z\lambda/(1-\lambda)\le10^{-9}$ are verified in exact rational arithmetic by the program described in Appendix~\ref{app:reproduce}. All three expressions increase with $\eps$, so the inequalities hold for every $0<\eps\le10^{-30}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\ell$ & $\lambda\le$ & $\kappa\le$ & bound on $p$ \\
+\midrule
+$2$ & $1.7\cdot10^{-9}$ & $6.2\cdot10^{-8}$ & $1.9\cdot10^{-21}$ \\
+$3$ & $3.8\cdot10^{-7}$ & $1.5\cdot10^{-5}$ & $9.8\cdot10^{-17}$ \\
+$4$ & $9.6\cdot10^{-5}$ & $3.6\cdot10^{-3}$ & $6.5\cdot10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds at $\eps=10^{-30}$ and $y=\frac{93}{100}$ for the quantities of Proposition~\ref{prop:noise}, by logical dimension $\ell$. Each entry is a rational number that the program of Appendix~\ref{app:reproduce} compares exactly with the quantity it bounds.}
+\label{tab:numbers}
+\end{table}
+
+From here on the flag probability satisfies $0<\eps\le10^{-30}$, $\ell\in\{2,3,4\}$, and $p$, $\kappa$ and $\delta_T$ are as in Proposition~\ref{prop:noise}.
