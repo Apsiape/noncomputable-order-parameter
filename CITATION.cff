@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "A noncomputable order parameter at a fixed temperature: one lattice model whose spontaneous magnetization is exactly a computable constant times a sum over the programs that never halt"
 version: 1.0.0
+doi: "10.5281/zenodo.24757891"
 license: CC-BY-4.0
 authors:
   - family-names: Douglas

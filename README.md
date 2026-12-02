@@ -2,7 +2,7 @@
 
 ## One lattice model whose spontaneous magnetization is exactly a computable constant times a sum over the programs that never halt
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. The Zenodo archive DOI is added to this file after release.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24757891) (all versions); version 1.0.0: [10.5281/zenodo.24757892](https://doi.org/10.5281/zenodo.24757892).
 
 ## Abstract
 
@@ -42,6 +42,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *A noncomputable order parameter at a fixed temperature: one lattice model whose spontaneous magnetization is exactly a computable constant times a sum over the programs that never halt*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *A noncomputable order parameter at a fixed temperature: one lattice model whose spontaneous magnetization is exactly a computable constant times a sum over the programs that never halt*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24757892. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the program under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
